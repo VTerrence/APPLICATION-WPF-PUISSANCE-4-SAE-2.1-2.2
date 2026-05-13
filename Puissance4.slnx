@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BackEndPuissance4/BackEndPuissance4.csproj" />
+  <Project Path="InterfacePuissance4/InterfacePuissance4.csproj" />
+</Solution>
