@@ -1,5 +1,7 @@
 namespace BackEndPuissance4
 {
+
+    public enum TypeJoueur { Humain, IA }
     /// <summary>
     /// Centralise les paramètres d'une partie avant son lancement.
     /// Garantit la cohérence des règles et fournit les réglages de l'IA.
@@ -12,6 +14,8 @@ namespace BackEndPuissance4
         private int tempsLimiteParTour;
         private bool chronoActif;
         private int difficulteIA; // valeur comprise entre 1 et 4
+        public TypeJoueur TypeJoueur1 { get; set; } = TypeJoueur.Humain;
+        public TypeJoueur TypeJoueur2 { get; set; } = TypeJoueur.IA;
 
         public Configuration(int nbLignes, int nbColonnes, int nbAligner,
                               int tempsLimiteParTour, bool chronoActif, int difficulteIA)

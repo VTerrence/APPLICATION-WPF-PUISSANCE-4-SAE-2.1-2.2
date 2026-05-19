@@ -82,8 +82,12 @@ namespace BackEndPuissance4
         public void LancerSession()
         {
             _lePlateau  = new Plateau(_config);
-            _joueurs[0] = new JoueurReel(1);
-            _joueurs[1] = new JoueurReel(2); // TODO : remplacer par JoueurIA selon _config
+            _joueurs[0] = _config.TypeJoueur1 == TypeJoueur.IA
+                ? (Joueur) new JoueurIA(1, _config)
+                : new JoueurReel(1);
+            _joueurs[1] = _config.TypeJoueur2 == TypeJoueur.IA
+                ? (Joueur) new JoueurIA(2, _config)
+                : new JoueurReel(2);
 
             if (_config.ChronoActif)
                 _chrono = new Chrono(_config.TempsLimiteParTour);

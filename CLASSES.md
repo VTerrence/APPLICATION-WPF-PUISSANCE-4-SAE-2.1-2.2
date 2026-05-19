@@ -5,6 +5,7 @@ Projet : Puissance 4 en C# / .NET 10
 
 ---
 
+
 ## Sommaire
 
 1. [Configuration](#1-configuration)
