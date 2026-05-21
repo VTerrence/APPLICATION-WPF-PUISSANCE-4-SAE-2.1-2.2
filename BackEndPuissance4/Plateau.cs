@@ -138,6 +138,28 @@ namespace BackEndPuissance4
             return copie;
         }
 
+
+        /// <summary>
+        /// Compte le nombre de pions appartenant à un joueur donné dans une colonne.
+        /// </summary>
+        /// <param name="col">Index de la colonne à analyser.</param>
+        /// <param name="id">Identifiant du joueur (valeur stockée dans la grille).</param>
+        /// <returns>Le nombre de pions du joueur dans la colonne.</returns>
+        public int CompterDansColonne(int col, int id)
+        {
+            int total = 0;
+
+            // Parcourt toutes les lignes de la colonne donnée
+            for (int l = 0; l < config.NbLignes; l++)
+            {
+                // Vérifie si la case appartient au joueur
+                if (grille[l, col] == id)
+                    total++;
+            }
+
+            return total;
+        }
+
         // ── Méthode privée ────────────────────────────────────────────────────
 
         // Compte les pions consécutifs de `id` sur l'axe (dLigne, dCol),
