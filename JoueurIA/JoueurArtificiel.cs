@@ -13,8 +13,7 @@ namespace JoueurIA
         /// Initialise une nouvelle instance du joueur artificiel (IA).
         /// </summary>
         /// <param name="id">L'identifiant unique du joueur (ex: 1 ou 2).</param>
-        /// <param name="config">La configuration de la partie contenant notamment la difficulté (profondeur IA).</param>
-        public JoueuArtificiel(int id, Configuration config) : base(id, 1){}
+        public JoueuArtificiel(int id) : base(id, 2){}
 
 
         /// <summary>
@@ -88,12 +87,10 @@ namespace JoueurIA
             {
                 return 0; // Évaluation neutre pour les feuilles
             }
-            /*
             if (profondeur <= 0)
             {
-                return Evaluateur.Evaluer(noeud.Etatplateau, id);
+                return EvaluateurHeuristique.Evaluer(noeud.EtatDuPlateau, id);
             }
-            */
 
 
             //  ------------ Generation des enfants du noeud de décision -----------
