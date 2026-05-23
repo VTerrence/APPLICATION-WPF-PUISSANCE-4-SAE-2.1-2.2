@@ -4,25 +4,25 @@ using System.Collections.Generic;
 namespace JoueurIA
 {
     /// <summary>
-    /// Représente un nœud dans l'arbre de décision de l'algorithme Minimax.
+    /// Représente un noeud dans l'arbre de décision de l'algorithme Minimax.
     /// Chaque nœud stocke un état simulé du plateau et les coups enfants possibles.
     /// </summary>
-    internal class NoeudDecision
+    public class NoeudDecision
     {
-        private Plateau Etatplateau { get; }
-        private int Colonne { get; }
-        private List<NoeudDecision> Enfants { get; }
+        public Plateau EtatDuPlateau { get; }
+        public int Colonne { get; }
+        public List<NoeudDecision> Enfants { get; }
 
 
         /// <summary>
-        /// Initialise un nouveau nœud de décision en simulant un coup précis.
+        /// Initialise un nouveau noeud de décision en simulant un coup précis.
         /// </summary>
         /// <param name="plateauSim">Le plateau courant à copier et simuler.</param>
         /// <param name="col">L'indice de la colonne jouée pour atteindre cet état.</param>
         /// <param name="profondeur">La profondeur actuelle dans l'arbre de recherche.</param>
         public NoeudDecision(Plateau plateauSim, int col, int profondeur)
         {
-            Etatplateau = plateauSim.Copier();
+            EtatDuPlateau = plateauSim.Copier();
             Colonne = col;
             Enfants = new List<NoeudDecision>();
         }
@@ -45,7 +45,7 @@ namespace JoueurIA
         /// <returns>true si plus aucun coup n'est jouable ; sinon false.</returns>
         public bool EstPlein()
         {
-            return Etatplateau.VerifierGrillePleine();
+            return EtatDuPlateau.VerifierGrillePleine();
         }
 
 
@@ -56,7 +56,7 @@ namespace JoueurIA
         /// <returns>true si un joueur a gagné sur ce plateau sinon false.</returns>
         public bool VerifierGagnant()
         {
-            return Etatplateau.VerifierGagnant();
+            return EtatDuPlateau.VerifierGagnant();
         }
     }
 }
