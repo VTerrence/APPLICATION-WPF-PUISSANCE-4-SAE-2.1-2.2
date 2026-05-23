@@ -2,19 +2,21 @@
 
 namespace JoueurIA
 {
-    internal class EvaluateurHeuristique
+    public class EvaluateurHeuristique
     {
-        private const int BASE_SCORE = 10;
+
+        const int BASE_SCORE = 10;
 
         /// <summary>
         /// Calcule le score heuristique global du plateau du point de vue de l'IA (idMax).
         /// </summary>
         /// <param name="plateau">Le plateau simulé à évaluer.</param>
-        /// <param name="idMax">L'identifiant du joueur MAX (l'IA).</param>
+        /// <param name="idMax">L'identifiant de l'ia.</param>
         /// <returns>Un score entier : positif si avantageux pour l'IA, négatif si avantageux pour l'adversaire.</returns>
-        public int Evaluer(Plateau plateau, int idMax)
+        public static int Evaluer(Plateau plateau, int idMax)
         {
-            int idMin = (idMax == 1) ? 2 : 1;
+
+            int idMin = 3 - idMax;
             int taille = plateau.Config.NbAligner;
             int lignes = plateau.Config.NbLignes;
             int colonnes = plateau.Config.NbColonnes;
@@ -52,7 +54,7 @@ namespace JoueurIA
         /// <summary>
         /// Analyse une fenêtre et calcule un score.
         /// </summary>
-        private int EvaluerFenetre(
+        private static int EvaluerFenetre(
             int[,] grille,
             int ligneDepart, int colonneDepart,
             int directionLigne, int directionColonne,
@@ -88,7 +90,7 @@ namespace JoueurIA
         /// Score exponentiel : BASE_SCORE ^ (nbPions - 1)
         /// Exemples : 1→1, 2→10, 3→100, 4→1000
         /// </summary>
-        private int ScorePions(int nbPions, int taille)
+        private static int ScorePions(int nbPions, int taille)
         {
             // Victoire complète : score maximal fixe pour éviter l'overflow
             if (nbPions >= taille)
