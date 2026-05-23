@@ -285,5 +285,65 @@ namespace TestsPuissance4
             Assert.Equal(2, p.NbPionsPoses);
             Assert.Equal((-1, -1), p.DernierCoup); // réinitialisé après restauration
         }
+
+
+        // ── CompterDansColonne ────────────────────────────────────────────────
+
+        [Fact]
+        public void CompterDansColonne_ColonneVide_RetourneZero()
+        {
+            var p = new Plateau(Config6x7());
+            Assert.Equal(0, p.CompterDansColonne(0, 1));
+        }
+
+        [Fact]
+        public void CompterDansColonne_UnSeulPion_RetourneUn()
+        {
+            var p = new Plateau(Config6x7());
+            p.PlacerPion(0, 1);
+            Assert.Equal(1, p.CompterDansColonne(0, 1));
+        }
+
+        [Fact]
+        public void CompterDansColonne_PlusieursPionsMemeJoueur_RetourneBonCompte()
+        {
+            var p = new Plateau(Config6x7());
+            p.PlacerPion(0, 1);
+            p.PlacerPion(0, 1);
+            p.PlacerPion(0, 1);
+            Assert.Equal(3, p.CompterDansColonne(0, 1));
+        }
+
+        [Fact]
+        public void CompterDansColonne_PionsMixtes_CompteUniquementLeJoueurDemande()
+        {
+            var p = new Plateau(Config6x7());
+            p.PlacerPion(0, 1); // J1
+            p.PlacerPion(0, 2); // J2
+            p.PlacerPion(0, 1); // J1
+            // Colonne 0 : J1=2, J2=1
+            Assert.Equal(2, p.CompterDansColonne(0, 1));
+            Assert.Equal(1, p.CompterDansColonne(0, 2));
+        }
+
+        [Fact]
+        public void CompterDansColonne_PionsAutresColonnes_NInfluencePas()
+        {
+            var p = new Plateau(Config6x7());
+            p.PlacerPion(1, 1); // J1 dans colonne 1
+            p.PlacerPion(2, 1); // J1 dans colonne 2
+            Assert.Equal(0, p.CompterDansColonne(0, 1)); // colonne 0 toujours vide
+        }
+
+        [Fact]
+        public void CompterDansColonne_ColonnePleine_RetourneNbLignes()
+        {
+            var config = new Configuration(3, 7, 4, 30, false, 1); // 3 lignes
+            var p = new Plateau(config);
+            p.PlacerPion(0, 1);
+            p.PlacerPion(0, 1);
+            p.PlacerPion(0, 1); // colonne 0 pleine avec 3 pions J1
+            Assert.Equal(3, p.CompterDansColonne(0, 1));
+        }
     }
 }
