@@ -29,3 +29,8 @@ CoverletSourceRootsMapping_*
 # OS
 Thumbs.db
 .DS_Store
+
+**/bin/
+**/obj/
+**/.vs/
+**/.claude/
