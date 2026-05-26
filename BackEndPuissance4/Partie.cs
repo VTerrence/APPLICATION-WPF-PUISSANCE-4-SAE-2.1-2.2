@@ -1,3 +1,5 @@
+using JoueurIA;
+
 namespace BackEndPuissance4
 {
     /// <summary>
@@ -83,10 +85,10 @@ namespace BackEndPuissance4
         {
             _lePlateau  = new Plateau(_config);
             _joueurs[0] = _config.TypeJoueur1 == TypeJoueur.IA
-                ? (Joueur) new JoueurIA(1, _config)
+                ? (Joueur) new JoueurIA.JoueurIA(1)
                 : new JoueurReel(1);
             _joueurs[1] = _config.TypeJoueur2 == TypeJoueur.IA
-                ? (Joueur) new JoueurIA(2, _config)
+                ? (Joueur) new JoueurIA.JoueurIA(2)
                 : new JoueurReel(2);
 
             if (_config.ChronoActif)
