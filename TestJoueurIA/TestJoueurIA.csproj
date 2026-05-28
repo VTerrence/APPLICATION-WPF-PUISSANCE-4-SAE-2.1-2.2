@@ -13,7 +13,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BackEndPuissance4\BackEndPuissance4.csproj" />
-    <ProjectReference Include="..\JoueurIA\JoueurIA.csproj" />
   </ItemGroup>
 
   <ItemGroup>

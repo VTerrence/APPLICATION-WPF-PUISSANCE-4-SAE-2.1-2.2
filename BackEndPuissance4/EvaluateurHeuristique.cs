@@ -1,6 +1,6 @@
 ﻿using BackEndPuissance4;
 
-namespace JoueurIA
+namespace BackEndPuissance4
 {
 	public class EvaluateurHeuristique
 	{
