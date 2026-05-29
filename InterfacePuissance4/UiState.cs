@@ -1,3 +1,5 @@
+using System.Windows;
+using System.Windows.Media;
 using BackEndPuissance4;
 
 namespace InterfacePuissance4
@@ -13,7 +15,14 @@ namespace InterfacePuissance4
         public static string Theme { get; set; } = "Clair";
         public static bool RappelPausesActif { get; set; } = false;
         public static int DureePauseMinutes { get; set; } = 15;
+        public static bool AfficherRegles { get; set; } = true;
+        public static bool AfficherTutoriel { get; set; } = true;
         public static Configuration? ConfigurationPartie { get; set; }
         public static Partie? PartieCourante { get; set; }
+
+        public static Brush Player1Color =>
+            (Brush)Application.Current.FindResource("Player1Color");
+        public static Brush Player2Color =>
+            (Brush)Application.Current.FindResource("Player2Color");
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows;
 
 namespace InterfacePuissance4
@@ -8,31 +8,30 @@ namespace InterfacePuissance4
         public MenuPrincipal()
         {
             InitializeComponent();
+
+            if (!File.Exists("slot1.json"))
+            {
+                BtnReprendre.IsEnabled = false;
+                BtnReprendre.Opacity   = 0.4;
+            }
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private void BtnNouvellePartie_Click(object sender, RoutedEventArgs e)
         {
-            btnReprendrePartie.IsEnabled = File.Exists("slot1.json");
+            WindowHelper.OpenWindow(this, new SelectionMode(), closeFrom: true);
         }
 
-        private void btnReprendrePartie_Click(object sender, RoutedEventArgs e)
+        private void BtnReprendre_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("La reprise de partie sera branchée dans la prochaine étape.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+            // TODO : charger slot1.json via GestionnaireSauvegarde et ouvrir FenetreJeu
         }
 
-        private void btnNouvellePartie_Click(object sender, RoutedEventArgs e)
+        private void BtnOptions_Click(object sender, RoutedEventArgs e)
         {
-            var w = new SelectionMode();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            WindowHelper.OpenWindow(this, new Option1(), closeFrom: true);
         }
 
-        private void btnOptions_Click(object sender, RoutedEventArgs e)
-        {
-            var w = new Option1();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
-        }
-
-        private void btnQuitter_Click(object sender, RoutedEventArgs e)
+        private void BtnQuitter_Click(object sender, RoutedEventArgs e)
         {
             Application.Current.Shutdown();
         }

@@ -1,23 +1,97 @@
-﻿using System.Windows;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using BackEndPuissance4;
 
 namespace InterfacePuissance4
 {
     public partial class ParametresPartie : Window
     {
+        private string difficulteSelectee = "Normal";
+
         public ParametresPartie()
         {
             InitializeComponent();
+
+            PanelDifficulte.Visibility = UiState.ModeJeu == "JvsIA"
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            LblColonnes.Text = ((int)SliderColonnes.Value).ToString();
+            LblLignes.Text   = ((int)SliderLignes.Value).ToString();
+            LblAligner.Text  = ((int)SliderAligner.Value).ToString();
+            int temps = (int)SliderTemps.Value;
+            LblTemps.Text    = temps == 0 ? "∞" : temps + "s";
+
+            UpdateDifficulte(BtnNormal);
+        }
+
+        private void UpdateDifficulte(object sender)
+        {
+            var surface = (Brush)FindResource("SurfaceColor");
+            var accent  = (Brush)FindResource("AccentColor");
+
+            BtnFacile.Background    = surface;
+            BtnNormal.Background    = surface;
+            BtnDifficile.Background = surface;
+            BtnExpert.Background    = surface;
+
+            var btn = (Button)sender;
+            btn.Background     = accent;
+            difficulteSelectee = (string)btn.Content;
+        }
+
+        private void BtnDifficulte_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateDifficulte(sender);
+        }
+
+        private void SliderColonnes_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (LblColonnes != null)
+                LblColonnes.Text = ((int)e.NewValue).ToString();
+        }
+
+        private void SliderLignes_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (LblLignes != null)
+                LblLignes.Text = ((int)e.NewValue).ToString();
+        }
+
+        private void SliderAligner_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (LblAligner != null)
+                LblAligner.Text = ((int)e.NewValue).ToString();
+        }
+
+        private void SliderTemps_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            if (LblTemps == null)
+                return;
+            int v = (int)e.NewValue;
+            LblTemps.Text = v == 0 ? "∞" : v + "s";
         }
 
         private void BtnJouer_Click(object sender, RoutedEventArgs e)
         {
-            int tempsTour = 0;
-            bool chronoActif = tempsTour > 0;
-            int difficulte = UiState.ModeJeu == "JvsIA" ? 2 : 1;
-            int tempsValide = chronoActif ? tempsTour : 1;
+            int nbColonnes = (int)SliderColonnes.Value;
+            int nbLignes   = (int)SliderLignes.Value;
+            int nbAligner  = (int)SliderAligner.Value;
+            int temps      = (int)SliderTemps.Value;
 
-            Configuration config = new(7, 6, 4, tempsValide, chronoActif, difficulte)
+            bool chronoActif = temps > 0;
+            int tempsValide  = chronoActif ? temps : 1;
+
+            int difficulte = difficulteSelectee switch
+            {
+                "Facile"    => 1,
+                "Normal"    => 2,
+                "Difficile" => 3,
+                "Expert"    => 4,
+                _           => 2
+            };
+
+            Configuration config = new(nbLignes, nbColonnes, nbAligner, tempsValide, chronoActif, difficulte)
             {
                 TypeJoueur1 = TypeJoueur.Humain,
                 TypeJoueur2 = UiState.ModeJeu == "JvsIA" ? TypeJoueur.IA : TypeJoueur.Humain
@@ -31,16 +105,21 @@ namespace InterfacePuissance4
 
             Partie partie = new(config);
             partie.LancerSession();
+
             UiState.ConfigurationPartie = config;
-            UiState.PartieCourante = partie;
-            var w = new FenetreJeu();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            UiState.PartieCourante      = partie;
+
+            WindowHelper.OpenWindow(this, new FenetreJeu(), closeFrom: true);
         }
 
         private void BtnPrecedent_Click(object sender, RoutedEventArgs e)
         {
-            new SelectionMode().Show();
-            Close();
+            WindowHelper.OpenWindow(this, new SelectionMode(), closeFrom: true);
+        }
+
+        private void BtnMenu_Click(object sender, RoutedEventArgs e)
+        {
+            WindowHelper.OpenWindow(this, new MenuPrincipal(), closeFrom: true);
         }
     }
 }

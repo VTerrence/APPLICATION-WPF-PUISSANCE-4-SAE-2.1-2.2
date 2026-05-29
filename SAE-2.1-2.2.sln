@@ -1,10 +1,12 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.2.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackEndPuissance4", "BackEndPuissance4\BackEndPuissance4.csproj", "{FE508B2F-C268-967E-1AD2-B04ED89CCFB3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterfacePuissance4", "InterfacePuissance4\InterfacePuissance4.csproj", "{34081500-7055-3975-931D-68DE120D83C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JoueurIA", "JoueurIA\JoueurIA.csproj", "{969EF07F-35BB-C02B-CEE1-D84B551F0AE7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,6 +22,10 @@ Global
 		{34081500-7055-3975-931D-68DE120D83C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{34081500-7055-3975-931D-68DE120D83C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{34081500-7055-3975-931D-68DE120D83C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{969EF07F-35BB-C02B-CEE1-D84B551F0AE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{969EF07F-35BB-C02B-CEE1-D84B551F0AE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{969EF07F-35BB-C02B-CEE1-D84B551F0AE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{969EF07F-35BB-C02B-CEE1-D84B551F0AE7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
