@@ -9,6 +9,9 @@ namespace InterfacePuissance4
         {
             InitializeComponent();
 
+            // Initialiser le thème et les styles au démarrage
+            UiState.InitializeTheme();
+
             if (!File.Exists("slot1.json"))
             {
                 BtnReprendre.IsEnabled = false;

@@ -145,6 +145,7 @@ namespace InterfacePuissance4
 
             GrilleJeu.Rows    = _nbLignes;
             GrilleJeu.Columns = _nbColonnes;
+            PanelFleches.Columns = _nbColonnes;
             _cellules = new Ellipse[_nbLignes, _nbColonnes];
 
             var accentBrush = (Brush)FindResource("AccentColor");
@@ -154,9 +155,8 @@ namespace InterfacePuissance4
                 var btn = new Button
                 {
                     Content         = "▼",
-                    Width           = 40,
-                    Height          = 40,
-                    Margin          = new Thickness(4),
+                    Height          = 36,
+                    Margin          = new Thickness(3),
                     Background      = accentBrush,
                     Foreground      = Brushes.White,
                     BorderThickness = new Thickness(0),
@@ -182,6 +182,28 @@ namespace InterfacePuissance4
                     GrilleJeu.Children.Add(ellipse);
                 }
             }
+
+            AjusterTailleMinimale();
+        }
+
+        // Taille minimale = sidebar (220) + zone jeu calculée selon la grille
+        private void AjusterTailleMinimale()
+        {
+            const double cellSize    = 42;  // 36px + 3px margin * 2
+            const double gridPadding = 32;  // BorderGrille margin 8*2 + GrilleJeu margin 8*2
+            const double arrowRow    = 44;  // bouton 36 + marges
+            const double headerRow   = 46;  // header du tour
+            const double sidebarW    = 220;
+            const double windowChrome = 40; // barre de titre + bordures
+
+            double gameW = _nbColonnes * cellSize + gridPadding;
+            double gameH = _nbLignes   * cellSize + gridPadding + arrowRow + headerRow;
+
+            MinWidth  = gameW + sidebarW + windowChrome;
+            MinHeight = gameH + windowChrome;
+
+            if (Width  < MinWidth)  Width  = MinWidth;
+            if (Height < MinHeight) Height = MinHeight;
         }
 
         private void InitialiserInfoJoueurs()

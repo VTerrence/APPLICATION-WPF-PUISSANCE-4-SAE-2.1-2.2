@@ -16,23 +16,22 @@ namespace InterfacePuissance4
 
         private void UpdateSelection()
         {
-            var accent  = (Brush)FindResource("AccentColor");
-            var surface = (Brush)FindResource("SurfaceColor");
-            var accentSec = (Brush)FindResource("AccentSecondary");
+            var selectionBrush = TryFindResource("SelectionBrush") as Brush ?? Brushes.Blue;
+            var textSecondary = (Brush)FindResource("TextSecondary");
 
             if (selectedMode == 0)
             {
-                BorderJvJ.BorderBrush  = accent;
-                BorderJvJ.Background   = accentSec;
-                BorderJvIA.BorderBrush = Brushes.Transparent;
-                BorderJvIA.Background  = surface;
+                BorderJvJ.BorderBrush  = selectionBrush;
+                BorderJvJ.BorderThickness = new Thickness(3);
+                BorderJvIA.BorderBrush = textSecondary;
+                BorderJvIA.BorderThickness = new Thickness(1);
             }
             else
             {
-                BorderJvIA.BorderBrush = accent;
-                BorderJvIA.Background  = accentSec;
-                BorderJvJ.BorderBrush  = Brushes.Transparent;
-                BorderJvJ.Background   = surface;
+                BorderJvIA.BorderBrush = selectionBrush;
+                BorderJvIA.BorderThickness = new Thickness(3);
+                BorderJvJ.BorderBrush  = textSecondary;
+                BorderJvJ.BorderThickness = new Thickness(1);
             }
         }
 

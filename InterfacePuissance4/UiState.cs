@@ -6,15 +6,96 @@ namespace InterfacePuissance4
 {
     public static class UiState
     {
-        public static string ModeJeu { get; set; } = "JvsJ";
-        public static int TailleTexte { get; set; } = 16;
-        public static bool ContrasteEleve { get; set; } = false;
-        public static string CouleurJoueur1 { get; set; } = "Rouge";
-        public static string CouleurJoueur2 { get; set; } = "Jaune";
-        public static string FormeJeton { get; set; } = "Cercle";
-        public static string Theme { get; set; } = "Clair";
-        public static bool RappelPausesActif { get; set; } = false;
-        public static int DureePauseMinutes { get; set; } = 15;
+        private static string _modeJeu = "JvsJ";
+        private static int _tailleTexte = 16;
+        private static bool _contrasteEleve = false;
+        private static string _couleurJoueur1 = "Rouge";
+        private static string _couleurJoueur2 = "Jaune";
+        private static string _formeJeton = "Cercle";
+        private static string _theme = "Clair";
+        private static string _themePrecedent = "Clair";
+        private static bool _rappelPausesActif = false;
+        private static int _dureePauseMinutes = 15;
+
+        public static string ModeJeu 
+        { 
+            get => _modeJeu; 
+            set => _modeJeu = value; 
+        }
+
+        public static int TailleTexte 
+        { 
+            get => _tailleTexte; 
+            set 
+            { 
+                _tailleTexte = value;
+                ApplyFontSize();
+                RefreshAllWindowsUI();
+            } 
+        }
+
+        public static bool ContrasteEleve 
+        { 
+            get => _contrasteEleve; 
+            set 
+            { 
+                _contrasteEleve = value;
+                if (value)
+                {
+                    _themePrecedent = _theme;
+                    _theme = "ContrasteEleve";
+                    ApplyHighContrast();
+                }
+                else
+                {
+                    _theme = _themePrecedent;
+                    ApplyTheme();
+                }
+                RefreshAllWindowsUI();
+            } 
+        }
+
+        public static string CouleurJoueur1 
+        { 
+            get => _couleurJoueur1; 
+            set => _couleurJoueur1 = value; 
+        }
+
+        public static string CouleurJoueur2 
+        { 
+            get => _couleurJoueur2; 
+            set => _couleurJoueur2 = value; 
+        }
+
+        public static string FormeJeton 
+        { 
+            get => _formeJeton; 
+            set => _formeJeton = value; 
+        }
+
+        public static string Theme 
+        { 
+            get => _theme; 
+            set 
+            { 
+                _theme = value;
+                ApplyTheme();
+                RefreshAllWindowsUI();
+            } 
+        }
+
+        public static bool RappelPausesActif 
+        { 
+            get => _rappelPausesActif; 
+            set => _rappelPausesActif = value; 
+        }
+
+        public static int DureePauseMinutes 
+        { 
+            get => _dureePauseMinutes; 
+            set => _dureePauseMinutes = value; 
+        }
+
         public static bool AfficherRegles { get; set; } = true;
         public static bool AfficherTutoriel { get; set; } = true;
         public static Configuration? ConfigurationPartie { get; set; }
@@ -24,5 +105,128 @@ namespace InterfacePuissance4
             (Brush)Application.Current.FindResource("Player1Color");
         public static Brush Player2Color =>
             (Brush)Application.Current.FindResource("Player2Color");
+
+        // ── Méthodes d'application des paramètres ────────────────────────
+        private static void ApplyFontSize()
+        {
+            Application.Current.Resources["FontSizeBase"] = (double)_tailleTexte;
+        }
+
+        private static void ApplyHighContrast()
+        {
+            SetThemeResources(highContrast: true);
+        }
+
+        private static void ApplyTheme()
+        {
+            SetThemeResources();
+        }
+
+        private static void SetThemeResources(bool highContrast = false)
+        {
+            var resources = Application.Current.Resources;
+
+            if (highContrast || _theme == "ContrasteEleve")
+            {
+                // Thème haute visibilité
+                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));
+                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
+                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(200, 200, 200));
+                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(255, 255, 0));
+                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 0));
+                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(100, 100, 0));
+            }
+            else if (_theme == "Sombre")
+            {
+                // Thème sombre
+                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(26, 26, 46));
+                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(40, 40, 60));
+                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(230, 230, 240));
+                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(150, 150, 170));
+                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(100, 200, 255));
+                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(150, 220, 255));
+                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(60, 100, 140));
+            }
+            else if (_theme == "Retro")
+            {
+                // Thème rétro
+                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(20, 20, 20));
+                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(255, 215, 0));
+                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));
+                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(50, 50, 50));
+                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(255, 140, 0));
+                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(255, 100, 0));
+                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(200, 100, 0));
+            }
+            else // Clair (défaut)
+            {
+                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(245, 245, 250));
+                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
+                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(26, 26, 46));
+                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(100, 100, 128));
+                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(70, 130, 255));
+                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(100, 150, 255));
+                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(224, 232, 255));
+            }
+        }
+
+        // ── Récupérer les couleurs des joueurs ────────────────────────
+        public static Color GetColorForPlayer(int playerNumber)
+        {
+            string colorName = playerNumber == 1 ? CouleurJoueur1 : CouleurJoueur2;
+            return colorName switch
+            {
+                "Rouge" => Color.FromRgb(233, 69, 96),
+                "Cyan" => Color.FromRgb(0, 188, 212),
+                "Vert" => Color.FromRgb(76, 175, 80),
+                "Gris" => Color.FromRgb(128, 128, 128),
+                "Jaune" => Color.FromRgb(245, 166, 35),
+                "Violet" => Color.FromRgb(156, 39, 176),
+                "Orange" => Color.FromRgb(255, 152, 0),
+                "Rose" => Color.FromRgb(233, 30, 99),
+                _ => Color.FromRgb(100, 100, 100)
+            };
+        }
+
+        // ── Initialiser les ressources au démarrage ────────────────────────
+        public static void InitializeTheme()
+        {
+            SetThemeResources();
+            ApplyFontSize();
+        }
+
+        // ── Rafraîchir tous les Windows pour appliquer les changements ────────────────────────
+        public static void RefreshAllWindowsUI()
+        {
+            try
+            {
+                foreach (Window window in Application.Current.Windows)
+                {
+                    if (window != null)
+                    {
+                        InvalidateVisualTree(window);
+                    }
+                }
+            }
+            catch { }
+        }
+
+        private static void InvalidateVisualTree(DependencyObject obj)
+        {
+            if (obj is FrameworkElement fe)
+            {
+                fe.InvalidateMeasure();
+                fe.InvalidateArrange();
+                fe.InvalidateVisual();
+            }
+
+            int childCount = VisualTreeHelper.GetChildrenCount(obj);
+            for (int i = 0; i < childCount; i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(obj, i);
+                InvalidateVisualTree(child);
+            }
+        }
     }
 }

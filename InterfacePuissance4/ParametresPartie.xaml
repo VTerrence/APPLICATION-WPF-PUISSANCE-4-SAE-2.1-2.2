@@ -7,13 +7,13 @@
         mc:Ignorable="d"
         Title="Puissance 4" Height="580" Width="440"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BackgroundColor}">
+        Background="{DynamicResource BackgroundColor}">
 
     <Window.Resources>
         <!-- Style local pour les boutons de difficulté (background piloté en code-behind) -->
         <Style x:Key="DiffBtn" TargetType="Button">
-            <Setter Property="Foreground"      Value="White"/>
-            <Setter Property="Background"       Value="{StaticResource SurfaceColor}"/>
+            <Setter Property="Foreground"      Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Background"       Value="{DynamicResource SurfaceColor}"/>
             <Setter Property="BorderThickness"  Value="0"/>
             <Setter Property="Padding"          Value="10,8"/>
             <Setter Property="Margin"           Value="0,0,8,0"/>
@@ -80,13 +80,13 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Colonnes" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="0" Text="Colonnes" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                     <Slider Grid.Column="1" x:Name="SliderColonnes" Width="160" VerticalAlignment="Center"
-                            Minimum="6" Maximum="14" Value="6"
+                            Minimum="6" Maximum="14" Value="7"
                             IsSnapToTickEnabled="True" TickFrequency="1"
                             ValueChanged="SliderColonnes_ValueChanged"/>
                     <TextBlock Grid.Column="2" x:Name="LblColonnes" Width="40" TextAlignment="Right"
-                               Foreground="{StaticResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
                 </Grid>
 
                 <Grid Margin="0,0,0,12">
@@ -95,13 +95,13 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Lignes" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="0" Text="Lignes" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                     <Slider Grid.Column="1" x:Name="SliderLignes" Width="160" VerticalAlignment="Center"
-                            Minimum="6" Maximum="14" Value="7"
+                            Minimum="6" Maximum="14" Value="6"
                             IsSnapToTickEnabled="True" TickFrequency="1"
                             ValueChanged="SliderLignes_ValueChanged"/>
                     <TextBlock Grid.Column="2" x:Name="LblLignes" Width="40" TextAlignment="Right"
-                               Foreground="{StaticResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
                 </Grid>
 
                 <Grid Margin="0,0,0,12">
@@ -110,13 +110,13 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Pièces à aligner" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="0" Text="Pièces à aligner" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                     <Slider Grid.Column="1" x:Name="SliderAligner" Width="160" VerticalAlignment="Center"
                             Minimum="3" Maximum="6" Value="4"
                             IsSnapToTickEnabled="True" TickFrequency="1"
                             ValueChanged="SliderAligner_ValueChanged"/>
                     <TextBlock Grid.Column="2" x:Name="LblAligner" Width="40" TextAlignment="Right"
-                               Foreground="{StaticResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
                 </Grid>
 
                 <Grid Margin="0,0,0,12">
@@ -125,13 +125,13 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Temps par tour" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="0" Text="Temps par tour" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                     <Slider Grid.Column="1" x:Name="SliderTemps" Width="160" VerticalAlignment="Center"
                             Minimum="0" Maximum="120" Value="0"
                             IsSnapToTickEnabled="True" TickFrequency="1"
                             ValueChanged="SliderTemps_ValueChanged"/>
                     <TextBlock Grid.Column="2" x:Name="LblTemps" Width="40" TextAlignment="Right"
-                               Foreground="{StaticResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource AccentColor}" FontWeight="Bold" VerticalAlignment="Center"/>
                 </Grid>
 
             </StackPanel>

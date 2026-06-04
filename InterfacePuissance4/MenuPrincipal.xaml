@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Puissance 4" Height="500" Width="400"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BackgroundColor}">
+        Background="{DynamicResource BackgroundColor}">
 
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
 

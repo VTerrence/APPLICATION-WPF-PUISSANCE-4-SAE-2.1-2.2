@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Puissance 4" Height="500" Width="400"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BackgroundColor}">
+        Background="{DynamicResource BackgroundColor}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -39,9 +39,9 @@
             <Border x:Name="BorderJvJ"
                     Width="300" Height="80"
                     CornerRadius="10"
-                    Background="{StaticResource SurfaceColor}"
-                    BorderThickness="2"
-                    BorderBrush="Transparent"
+                    Background="{DynamicResource SurfaceColor}"
+                    BorderThickness="3"
+                    BorderBrush="{DynamicResource SelectionBrush}"
                     Margin="0,0,0,12"
                     Cursor="Hand"
                     MouseLeftButtonDown="BorderJvJ_MouseLeftButtonDown">
@@ -50,15 +50,15 @@
                             Margin="16,0">
                     <Border Width="50" Height="50"
                             CornerRadius="8"
-                            Background="{StaticResource AccentSecondary}">
+                            Background="{DynamicResource AccentColor}">
                         <TextBlock Text="J vs J"
-                                   Foreground="White"
+                                   Foreground="{DynamicResource TextPrimary}"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock Text="Joueur VS Joueur"
-                               Foreground="White"
+                               Foreground="{DynamicResource TextPrimary}"
                                FontSize="16"
                                FontWeight="SemiBold"
                                VerticalAlignment="Center"
@@ -70,9 +70,9 @@
             <Border x:Name="BorderJvIA"
                     Width="300" Height="80"
                     CornerRadius="10"
-                    Background="{StaticResource SurfaceColor}"
-                    BorderThickness="2"
-                    BorderBrush="Transparent"
+                    Background="{DynamicResource SurfaceColor}"
+                    BorderThickness="3"
+                    BorderBrush="{DynamicResource TextSecondary}"
                     Cursor="Hand"
                     MouseLeftButtonDown="BorderJvIA_MouseLeftButtonDown">
                 <StackPanel Orientation="Horizontal"
@@ -80,15 +80,15 @@
                             Margin="16,0">
                     <Border Width="50" Height="50"
                             CornerRadius="8"
-                            Background="{StaticResource AccentSecondary}">
+                            Background="{DynamicResource AccentColor}">
                         <TextBlock Text="J vs AI"
-                                   Foreground="White"
+                                   Foreground="{DynamicResource TextPrimary}"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock Text="Joueur VS IA"
-                               Foreground="White"
+                               Foreground="{DynamicResource TextPrimary}"
                                FontSize="16"
                                FontWeight="SemiBold"
                                VerticalAlignment="Center"

@@ -5,12 +5,181 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:InterfacePuissance4"
         mc:Ignorable="d"
-        Title="Options - Page 2" Height="450" Width="800">
-    <Grid Margin="24">
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="280">
-            <TextBlock Text="Options - Page 2/3" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,24"/>
-            <Button Content="Précédent" Height="40" Margin="0,0,0,12" Click="BtnPrecedent_Click"/>
-            <Button Content="Suivant" Height="40" Click="BtnSuivant_Click"/>
-        </StackPanel>
+        Title="Puissance 4" Height="600" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundColor}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── Header ──────────────────────────────────────────────────────── -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Button x:Name="BtnMenu"
+                    Content="← Menu"
+                    Style="{StaticResource GhostButton}"
+                    HorizontalAlignment="Left"
+                    Margin="10"/>
+            <TextBlock Text="OPTIONS - PAGE 2/3"
+                       Style="{StaticResource Subtitle}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- ── Corps ───────────────────────────────────────────────────────── -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24">
+
+                <!-- Section BIEN-ÊTRE -->
+                <StackPanel Margin="0,0,0,24">
+                    <TextBlock Text="BIEN-ÊTRE"
+                               Foreground="{DynamicResource AccentColor}"
+                               FontSize="{DynamicResource FontSizeBase}"
+                               FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Toggle Rappel de pauses -->
+                    <Border Background="{DynamicResource SurfaceColor}"
+                            CornerRadius="8"
+                            Padding="12"
+                            Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Rappel des pauses"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="{DynamicResource FontSizeBase}"
+                                       VerticalAlignment="Center"/>
+                            <CheckBox x:Name="CheckRappelPauses"
+                                      Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      Checked="CheckRappelPauses_Changed"
+                                      Unchecked="CheckRappelPauses_Changed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Slider Durée des pauses -->
+                    <StackPanel x:Name="PanelDureePause" Visibility="Collapsed">
+                        <TextBlock Text="Durée des pauses (minutes)"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   FontSize="{DynamicResource FontSizeBase}"
+                                   Margin="0,0,0,8"/>
+                        <Slider x:Name="SliderDureePause"
+                                Minimum="5" Maximum="120" Value="15"
+                                TickFrequency="5" IsSnapToTickEnabled="True"
+                                Height="6"
+                                Foreground="{DynamicResource AccentColor}"
+                                ValueChanged="SliderDureePause_ValueChanged"/>
+                        <TextBlock x:Name="TxtDureeValue"
+                                   Text="15 min"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   FontSize="12"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Section THÈME -->
+                <StackPanel>
+                    <TextBlock Text="THÈME DE L'INTERFACE"
+                               Foreground="{DynamicResource AccentColor}"
+                               FontSize="{DynamicResource FontSizeBase}"
+                               FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Thèmes -->
+                    <StackPanel>
+                        <Border x:Name="ThemeClair"
+                                Width="300" Height="70"
+                                CornerRadius="8"
+                                Background="#F5F5FA"
+                                BorderThickness="3"
+                                BorderBrush="{DynamicResource SelectionBrush}"
+                                Cursor="Hand"
+                                MouseLeftButtonDown="Theme_Click"
+                                Margin="0,0,0,12">
+                            <TextBlock Text="☀️ Clair"
+                                       Foreground="#1A1A2E"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <Border x:Name="ThemeSombre"
+                                Width="300" Height="70"
+                                CornerRadius="8"
+                                Background="#1A1A2E"
+                                BorderThickness="3"
+                                BorderBrush="{DynamicResource TextSecondary}"
+                                Cursor="Hand"
+                                MouseLeftButtonDown="Theme_Click"
+                                Margin="0,0,0,12">
+                            <TextBlock Text="🌙 Sombre"
+                                       Foreground="#E6E6F0"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <Border x:Name="ThemeRetro"
+                                Width="300" Height="70"
+                                CornerRadius="8"
+                                Background="#FFD700"
+                                BorderThickness="3"
+                                BorderBrush="{DynamicResource TextSecondary}"
+                                Cursor="Hand"
+                                MouseLeftButtonDown="Theme_Click"
+                                Margin="0,0,0,12">
+                            <TextBlock Text="📺 Rétro"
+                                       Foreground="#000000"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <Border x:Name="ThemeContraste"
+                                Width="300" Height="70"
+                                CornerRadius="8"
+                                Background="#000000"
+                                BorderThickness="3"
+                                BorderBrush="{DynamicResource TextSecondary}"
+                                Cursor="Hand"
+                                MouseLeftButtonDown="Theme_Click">
+                            <TextBlock Text="♿ Contraste élevé"
+                                       Foreground="#FFFF00"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ── Footer Buttons ───────────────────────────────────────────────────── -->
+        <Grid Grid.Row="2" Margin="24,20,24,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="← Précédent"
+                    Style="{StaticResource SecondaryButton}"
+                    Grid.Column="0"
+                    Margin="0,0,8,0"
+                    Click="BtnPrecedent_Click"/>
+            <Button Content="Suivant →"
+                    Style="{StaticResource PrimaryButton}"
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Click="BtnSuivant_Click"/>
+        </Grid>
     </Grid>
 </Window>

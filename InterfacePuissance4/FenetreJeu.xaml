@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Puissance 4" Height="600" Width="780"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BackgroundColor}"
+        Background="{DynamicResource BackgroundColor}"
         KeyDown="Window_KeyDown">
 
     <!-- Grid racine : contient le layout principal + les overlays empilés -->
@@ -29,17 +29,18 @@
                 </Grid.RowDefinitions>
 
                 <!-- Header : tour du joueur -->
-                <Border Grid.Row="0" Background="{StaticResource SurfaceColor}" Padding="12">
+                <Border Grid.Row="0" Background="{DynamicResource SurfaceColor}" Padding="12">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Ellipse x:Name="EllipseTourJoueur" Width="20" Height="20" Margin="0,0,10,0"/>
                         <TextBlock x:Name="TxtTourJoueur" Text="Tour de Joueur 1"
-                                   FontSize="16" FontWeight="Bold" Foreground="White"/>
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
                     </StackPanel>
                 </Border>
 
                 <!-- Rangée de boutons flèches (remplie dynamiquement) -->
-                <StackPanel Grid.Row="1" x:Name="PanelFleches" Orientation="Horizontal"
-                            Margin="4,8,4,4" HorizontalAlignment="Left"/>
+                <UniformGrid Grid.Row="1" x:Name="PanelFleches" Rows="1"
+                             Margin="8,4,8,0"/>
 
                 <!-- Grille de jeu (remplie dynamiquement) -->
                 <Border Grid.Row="2" x:Name="BorderGrille" Margin="8"
@@ -50,8 +51,8 @@
 
             <!-- ── Colonne 1 : panneau latéral ──────────────────────────────── -->
             <Border Grid.Column="1"
-                    Background="{StaticResource SurfaceColor}"
-                    BorderBrush="#333355"
+                    Background="{DynamicResource SurfaceColor}"
+                    BorderBrush="{DynamicResource TextSecondary}"
                     BorderThickness="1,0,0,0">
                 <StackPanel Margin="16">
 
@@ -62,24 +63,27 @@
                                        HorizontalAlignment="Center" Margin="0,0,0,4"/>
                             <TextBlock x:Name="TxtTemps" Text="∞"
                                        FontSize="32" FontWeight="Bold"
-                                       Foreground="White" HorizontalAlignment="Center"/>
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Card Joueur 1 -->
                     <Border x:Name="CardJoueur1" Style="{StaticResource Card}" Margin="0,0,0,12"
-                            BorderThickness="2" BorderBrush="{StaticResource AccentColor}">
+                            BorderThickness="2" BorderBrush="{DynamicResource AccentColor}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                 <Ellipse x:Name="EllipseJ1" Width="14" Height="14" Margin="0,0,8,0"/>
                                 <TextBlock x:Name="TxtNomJ1" Text="Joueur 1"
-                                           Foreground="White" FontWeight="Bold" FontSize="15"/>
+                                           Foreground="{DynamicResource TextPrimary}"
+                                           FontWeight="Bold" FontSize="15"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock x:Name="TxtScoreJ1" Text="0"
-                                           FontSize="28" FontWeight="Black" Foreground="White"/>
+                                           FontSize="28" FontWeight="Black"
+                                           Foreground="{DynamicResource TextPrimary}"/>
                                 <TextBlock Text=" victoire(s)"
-                                           Foreground="{StaticResource TextSecondary}"
+                                           Foreground="{DynamicResource TextSecondary}"
                                            FontSize="13" VerticalAlignment="Bottom" Margin="4,0,0,4"/>
                             </StackPanel>
                         </StackPanel>
@@ -92,19 +96,21 @@
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                 <Ellipse x:Name="EllipseJ2" Width="14" Height="14" Margin="0,0,8,0"/>
                                 <TextBlock x:Name="TxtNomJ2" Text="Joueur 2"
-                                           Foreground="White" FontWeight="Bold" FontSize="15"/>
+                                           Foreground="{DynamicResource TextPrimary}"
+                                           FontWeight="Bold" FontSize="15"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock x:Name="TxtScoreJ2" Text="0"
-                                           FontSize="28" FontWeight="Black" Foreground="White"/>
+                                           FontSize="28" FontWeight="Black"
+                                           Foreground="{DynamicResource TextPrimary}"/>
                                 <TextBlock Text=" victoire(s)"
-                                           Foreground="{StaticResource TextSecondary}"
+                                           Foreground="{DynamicResource TextSecondary}"
                                            FontSize="13" VerticalAlignment="Bottom" Margin="4,0,0,4"/>
                             </StackPanel>
                         </StackPanel>
                     </Border>
 
-                    <Rectangle Height="1" Fill="#333355" Margin="0,8"/>
+                    <Rectangle Height="1" Fill="{DynamicResource TextSecondary}" Margin="0,8" Opacity="0.3"/>
 
                     <Button x:Name="BtnSauvegarder"
                             Content="Sauvegarder et quitter"
@@ -117,7 +123,7 @@
                             Width="188"
                             Background="#3D1A1A" Foreground="#FF6B6B"
                             BorderThickness="1" BorderBrush="#FF6B6B"
-                            FontSize="14" Padding="10"
+                            FontSize="{DynamicResource FontSizeBase}" Padding="10"
                             Click="BtnAbandonner_Click"/>
 
                 </StackPanel>
@@ -128,11 +134,12 @@
 
         <!-- 1. Règles -->
         <Border x:Name="OverlayRegles" Visibility="Collapsed" Background="#AA000000">
-            <Border Background="{StaticResource SurfaceColor}" CornerRadius="16" Padding="32"
+            <Border Background="{DynamicResource SurfaceColor}" CornerRadius="16" Padding="32"
                     Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Règles de la partie" FontSize="20" FontWeight="Bold"
-                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Center" Margin="0,0,0,16"/>
                     <Grid Margin="0,0,0,8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
@@ -143,16 +150,16 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Jetons à aligner :"
-                                   Foreground="{StaticResource TextSecondary}" Margin="0,0,12,4"/>
+                                   Foreground="{DynamicResource TextSecondary}" Margin="0,0,12,4"/>
                         <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TxtReglesAligner"
-                                   Foreground="White" FontWeight="Bold"/>
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="Bold"/>
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Temps par tour :"
-                                   Foreground="{StaticResource TextSecondary}" Margin="0,0,12,0"/>
+                                   Foreground="{DynamicResource TextSecondary}" Margin="0,0,12,0"/>
                         <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TxtReglesTemps"
-                                   Foreground="White" FontWeight="Bold"/>
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="Bold"/>
                     </Grid>
                     <CheckBox x:Name="ChkNesPlusAfficherRegles" Content="Ne plus afficher"
-                              Foreground="White" Margin="0,16,0,0"/>
+                              Foreground="{DynamicResource TextPrimary}" Margin="0,16,0,0"/>
                     <Button Content="D'accord" Style="{StaticResource PrimaryButton}"
                             Width="200" HorizontalAlignment="Center" Margin="0,12,0,0"
                             Click="BtnAccordRegles_Click"/>
@@ -162,21 +169,22 @@
 
         <!-- 2. Tutoriel -->
         <Border x:Name="OverlayTutoriel" Visibility="Collapsed" Background="#AA000000">
-            <Border Background="{StaticResource SurfaceColor}" CornerRadius="16" Padding="32"
+            <Border Background="{DynamicResource SurfaceColor}" CornerRadius="16" Padding="32"
                     Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Tutoriel" FontSize="20" FontWeight="Bold"
-                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Center" Margin="0,0,0,16"/>
                     <TextBlock Text="Pour placer un jeton, cliquez sur ▼"
-                               Foreground="{StaticResource TextSecondary}" Margin="0,0,0,8"/>
+                               Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,8"/>
                     <TextBlock Text="Raccourcis clavier :"
-                               Foreground="White" FontWeight="Bold" Margin="0,0,0,4"/>
+                               Foreground="{DynamicResource TextPrimary}" FontWeight="Bold" Margin="0,0,0,4"/>
                     <TextBlock Text="← → : changer de colonne"
-                               Foreground="{StaticResource TextSecondary}"/>
+                               Foreground="{DynamicResource TextSecondary}"/>
                     <TextBlock Text="Entrée / Espace : poser"
-                               Foreground="{StaticResource TextSecondary}" Margin="0,0,0,12"/>
+                               Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,12"/>
                     <CheckBox x:Name="ChkNePlusAfficherTutoriel" Content="Ne plus afficher"
-                              Foreground="White" Margin="0,0,0,12"/>
+                              Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,12"/>
                     <Button Content="Compris" Style="{StaticResource PrimaryButton}"
                             Width="200" HorizontalAlignment="Center"
                             Click="BtnComprisTutoriel_Click"/>
@@ -186,13 +194,14 @@
 
         <!-- 3. Pause -->
         <Border x:Name="OverlayPause" Visibility="Collapsed" Background="#AA000000">
-            <Border Background="{StaticResource SurfaceColor}" CornerRadius="16" Padding="32"
+            <Border Background="{DynamicResource SurfaceColor}" CornerRadius="16" Padding="32"
                     Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Pause" FontSize="24" FontWeight="Bold"
-                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
                     <TextBlock Text="Prenez le temps de faire une pause."
-                               Foreground="{StaticResource TextSecondary}"
+                               Foreground="{DynamicResource TextSecondary}"
                                HorizontalAlignment="Center" Margin="0,0,0,16"/>
                     <Button Content="Compris" Style="{StaticResource PrimaryButton}"
                             Width="200" HorizontalAlignment="Center"
@@ -203,14 +212,15 @@
 
         <!-- 4. Fin de partie -->
         <Border x:Name="OverlayFinPartie" Visibility="Collapsed" Background="#AA000000">
-            <Border Background="{StaticResource SurfaceColor}" CornerRadius="16" Padding="32"
+            <Border Background="{DynamicResource SurfaceColor}" CornerRadius="16" Padding="32"
                     Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock x:Name="TxtTitreFinPartie"
                                FontSize="28" FontWeight="Black"
-                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Center" Margin="0,0,0,4"/>
                     <TextBlock x:Name="TxtSousTitreFinPartie"
-                               Foreground="{StaticResource TextSecondary}"
+                               Foreground="{DynamicResource TextSecondary}"
                                HorizontalAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Content="Rejouer" Style="{StaticResource SecondaryButton}"
@@ -226,13 +236,14 @@
 
         <!-- 5. Sauvegarder -->
         <Border x:Name="OverlaySauvegarder" Visibility="Collapsed" Background="#AA000000">
-            <Border Background="{StaticResource SurfaceColor}" CornerRadius="16" Padding="32"
+            <Border Background="{DynamicResource SurfaceColor}" CornerRadius="16" Padding="32"
                     Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Sauvegarder et quitter" FontSize="18" FontWeight="Bold"
-                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
                     <TextBlock Text="Voulez-vous sauvegarder et quitter votre partie ?"
-                               Foreground="{StaticResource TextSecondary}"
+                               Foreground="{DynamicResource TextSecondary}"
                                TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Content="OUI" Style="{StaticResource SecondaryButton}"
@@ -248,13 +259,14 @@
 
         <!-- 6. Abandonner -->
         <Border x:Name="OverlayAbandonner" Visibility="Collapsed" Background="#AA000000">
-            <Border Background="{StaticResource SurfaceColor}" CornerRadius="16" Padding="32"
+            <Border Background="{DynamicResource SurfaceColor}" CornerRadius="16" Padding="32"
                     Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Abandonner" FontSize="18" FontWeight="Bold"
-                               Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                               Foreground="{DynamicResource TextPrimary}"
+                               HorizontalAlignment="Center" Margin="0,0,0,8"/>
                     <TextBlock Text="Souhaitez-vous abandonner la partie ?"
-                               Foreground="{StaticResource TextSecondary}"
+                               Foreground="{DynamicResource TextSecondary}"
                                TextAlignment="Center" Margin="0,0,0,20"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Content="OUI" Style="{StaticResource SecondaryButton}"

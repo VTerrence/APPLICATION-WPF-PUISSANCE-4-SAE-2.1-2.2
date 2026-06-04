@@ -29,7 +29,9 @@ namespace InterfacePuissance4
         private void UpdateDifficulte(object sender)
         {
             var surface = (Brush)FindResource("SurfaceColor");
-            var accent  = (Brush)FindResource("AccentColor");
+            var selectionBrush = TryFindResource("SelectionBrush") as Brush
+                              ?? TryFindResource("AccentColor") as Brush
+                              ?? Brushes.Blue;
 
             BtnFacile.Background    = surface;
             BtnNormal.Background    = surface;
@@ -37,7 +39,7 @@ namespace InterfacePuissance4
             BtnExpert.Background    = surface;
 
             var btn = (Button)sender;
-            btn.Background     = accent;
+            btn.Background     = selectionBrush;
             difficulteSelectee = (string)btn.Content;
         }
 
@@ -111,6 +113,7 @@ namespace InterfacePuissance4
 
             WindowHelper.OpenWindow(this, new FenetreJeu(), closeFrom: true);
         }
+
 
         private void BtnPrecedent_Click(object sender, RoutedEventArgs e)
         {

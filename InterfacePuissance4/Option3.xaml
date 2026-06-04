@@ -5,12 +5,116 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:InterfacePuissance4"
         mc:Ignorable="d"
-        Title="Options - Page 3" Height="450" Width="800">
-    <Grid Margin="24">
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="320">
-            <TextBlock Text="Options - Page 3/3" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,24"/>
-            <Button Content="Précédent" Height="40" Margin="0,0,0,12" Click="BtnPrecedent_Click"/>
-            <Button Content="Sauvegarder et fermer" Height="40" Click="BtnSauvegarderFermer_Click"/>
+        Title="Puissance 4" Height="600" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundColor}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── Header ──────────────────────────────────────────────────────── -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Button x:Name="BtnMenu"
+                    Content="← Menu"
+                    Style="{StaticResource GhostButton}"
+                    HorizontalAlignment="Left"
+                    Margin="10"/>
+            <TextBlock Text="OPTIONS - PAGE 3/3"
+                       Style="{StaticResource Subtitle}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- ── Corps ───────────────────────────────────────────────────────── -->
+        <StackPanel Grid.Row="1" Margin="24" VerticalAlignment="Center">
+
+            <!-- Section RACCOURCIS CLAVIER -->
+            <StackPanel Margin="0,0,0,24">
+                <TextBlock Text="RACCOURCIS CLAVIER"
+                           Foreground="{DynamicResource AccentColor}"
+                           FontSize="{DynamicResource FontSizeBase}"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20"/>
+
+                <Border Style="{StaticResource Card}" Margin="0">
+                    <StackPanel Margin="0,0,0,12">
+                        <!-- Raccourci 1 -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Parcourir les colonnes"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="{DynamicResource FontSizeBase}"/>
+                            <TextBlock Text="← →"
+                                       Grid.Column="1"
+                                       Foreground="{DynamicResource AccentColor}"
+                                       FontSize="{DynamicResource FontSizeBase}"
+                                       FontWeight="Bold"/>
+                        </Grid>
+
+                        <Separator Foreground="{DynamicResource SurfaceColor}" Height="1" Margin="0,0,0,12"/>
+
+                        <!-- Raccourci 2 -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Poser une pièce"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="{DynamicResource FontSizeBase}"/>
+                            <TextBlock Text="↵ ou Espace"
+                                       Grid.Column="1"
+                                       Foreground="{DynamicResource AccentColor}"
+                                       FontSize="{DynamicResource FontSizeBase}"
+                                       FontWeight="Bold"/>
+                        </Grid>
+
+                        <Separator Foreground="{DynamicResource SurfaceColor}" Height="1" Margin="0,0,0,12"/>
+
+                        <!-- Raccourci 3 -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Sauvegarder et quitter"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="{DynamicResource FontSizeBase}"/>
+                            <TextBlock Text="Échap"
+                                       Grid.Column="1"
+                                       Foreground="{DynamicResource AccentColor}"
+                                       FontSize="{DynamicResource FontSizeBase}"
+                                       FontWeight="Bold"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
         </StackPanel>
+
+        <!-- ── Footer Buttons ───────────────────────────────────────────────────── -->
+        <Grid Grid.Row="2" Margin="24,20,24,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="← Précédent"
+                    Style="{StaticResource SecondaryButton}"
+                    Grid.Column="0"
+                    Margin="0,0,8,0"
+                    Click="BtnPrecedent_Click"/>
+            <Button Content="Fermer"
+                    Style="{StaticResource PrimaryButton}"
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Click="BtnSauvegarderFermer_Click"/>
+        </Grid>
     </Grid>
 </Window>

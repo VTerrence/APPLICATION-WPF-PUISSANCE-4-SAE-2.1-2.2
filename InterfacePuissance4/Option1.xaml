@@ -5,12 +5,233 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:InterfacePuissance4"
         mc:Ignorable="d"
-        Title="Options - Page 1" Height="450" Width="800">
-    <Grid Margin="24">
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="280">
-            <TextBlock Text="Options - Page 1/3" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,24"/>
-            <Button Content="Retour au menu principal" Height="40" Margin="0,0,0,12" Click="BtnRetour_Click"/>
-            <Button Content="Suivant" Height="40" Click="BtnSuivant_Click"/>
-        </StackPanel>
+        Title="Puissance 4" Height="600" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundColor}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ── Header ──────────────────────────────────────────────────────── -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Button x:Name="BtnMenu"
+                    Content="← Menu"
+                    Style="{StaticResource GhostButton}"
+                    HorizontalAlignment="Left"
+                    Margin="10"/>
+            <TextBlock Text="OPTIONS - PAGE 1/3"
+                       Style="{StaticResource Subtitle}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- ── Corps ───────────────────────────────────────────────────────── -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24">
+
+                <!-- Section ACCESSIBILITÉ -->
+                <StackPanel Margin="0,0,0,24">
+                    <TextBlock Text="ACCESSIBILITÉ"
+                               Foreground="{DynamicResource AccentColor}"
+                               FontSize="{DynamicResource FontSizeBase}"
+                               FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Slider Taille du texte -->
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock Text="Taille du texte"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   FontSize="{DynamicResource FontSizeBase}"
+                                   Margin="0,0,0,8"/>
+                        <Slider x:Name="SliderTailleTexte"
+                                Minimum="12" Maximum="24" Value="16"
+                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                Height="6"
+                                Foreground="{DynamicResource AccentColor}"
+                                ValueChanged="SliderTailleTexte_ValueChanged"/>
+                        <TextBlock x:Name="TxtTailleValue"
+                                   Text="16 pt"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   FontSize="12"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <!-- Toggle Contraste élevé -->
+                    <Border Background="{DynamicResource SurfaceColor}"
+                            CornerRadius="8"
+                            Padding="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Contraste élevé"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="{DynamicResource FontSizeBase}"
+                                       VerticalAlignment="Center"/>
+                            <CheckBox x:Name="CheckContraste"
+                                      Grid.Column="1"
+                                      VerticalAlignment="Center"
+                                      Checked="CheckContraste_Checked"
+                                      Unchecked="CheckContraste_Unchecked"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- Section PERSONNALISATION -->
+                <StackPanel>
+                    <TextBlock Text="PERSONNALISATION"
+                               Foreground="{DynamicResource AccentColor}"
+                               FontSize="{DynamicResource FontSizeBase}"
+                               FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Couleur Joueur 1 -->
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock Text="Couleur Joueur 1"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   FontSize="{DynamicResource FontSizeBase}"
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="CouleurJ1_Rouge"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#E94560"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ1_Rouge_Click"
+                                    BorderThickness="2"
+                                    BorderBrush="{DynamicResource SelectionBrush}"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="CouleurJ1_Cyan"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#00BCD4"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ1_Cyan_Click"
+                                    BorderThickness="0"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="CouleurJ1_Vert"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#4CAF50"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ1_Vert_Click"
+                                    BorderThickness="0"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="CouleurJ1_Gris"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#808080"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ1_Gris_Click"
+                                    BorderThickness="0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Couleur Joueur 2 -->
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock Text="Couleur Joueur 2"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   FontSize="{DynamicResource FontSizeBase}"
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="CouleurJ2_Jaune"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#F5A623"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ2_Jaune_Click"
+                                    BorderThickness="2"
+                                    BorderBrush="{DynamicResource SelectionBrush}"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="CouleurJ2_Violet"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#9C27B0"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ2_Violet_Click"
+                                    BorderThickness="0"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="CouleurJ2_Orange"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#FF9800"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ2_Orange_Click"
+                                    BorderThickness="0"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="CouleurJ2_Rose"
+                                    Width="40" Height="40"
+                                    CornerRadius="6"
+                                    Background="#E91E63"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="CouleurJ2_Rose_Click"
+                                    BorderThickness="0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Forme des jetons -->
+                    <StackPanel>
+                        <TextBlock Text="Forme des jetons"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   FontSize="{DynamicResource FontSizeBase}"
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="FormeJeton_Cercle"
+                                    Width="50" Height="50"
+                                    CornerRadius="25"
+                                    Background="{DynamicResource AccentColor}"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="FormeJeton_Cercle_Click"
+                                    BorderThickness="2"
+                                    BorderBrush="{DynamicResource SelectionBrush}"
+                                    Margin="0,0,8,0"/>
+                            <Border x:Name="FormeJeton_Losange"
+                                    Width="50" Height="50"
+                                    CornerRadius="4"
+                                    Background="{DynamicResource AccentColor}"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="FormeJeton_Losange_Click"
+                                    BorderThickness="0"
+                                    Margin="0,0,8,0"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <RotateTransform Angle="45"/>
+                                </Border.RenderTransform>
+                            </Border>
+                            <Border x:Name="FormeJeton_Carre"
+                                    Width="50" Height="50"
+                                    CornerRadius="4"
+                                    Background="{DynamicResource AccentColor}"
+                                    Cursor="Hand"
+                                    MouseLeftButtonDown="FormeJeton_Carre_Click"
+                                    BorderThickness="0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ── Footer Buttons ───────────────────────────────────────────────────── -->
+        <Grid Grid.Row="2" Margin="24,20,24,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="← Retour"
+                    Style="{StaticResource SecondaryButton}"
+                    Grid.Column="0"
+                    Margin="0,0,8,0"
+                    Click="BtnMenu_Click"/>
+            <Button Content="Suivant →"
+                    Style="{StaticResource PrimaryButton}"
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Click="BtnSuivant_Click"/>
+        </Grid>
     </Grid>
 </Window>
