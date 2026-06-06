@@ -54,8 +54,9 @@ namespace JoueurIA
 				plateau.PlacerPion(meilleurColonne, Id);
 			}
 			else
-			{
+			{	
 				throw new Exception("Aucun coup valide trouvé pour le joueur IA");
+				
 			}
 		}
 

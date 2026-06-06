@@ -127,8 +127,8 @@ namespace BackEndPuissance4
                 }
 
                 // 2. Attend le coup du joueur (bloquant).
-                joueurCourant.JouerCoup(_lePlateau);
-
+                try { joueurCourant.JouerCoup(_lePlateau); } catch { PlacerPionAleatoire(joueurCourant.Id); }
+   
                 // 3. Stoppe le chrono et la surveillance.
                 _chrono?.Stopper();
                 cts.Cancel();
