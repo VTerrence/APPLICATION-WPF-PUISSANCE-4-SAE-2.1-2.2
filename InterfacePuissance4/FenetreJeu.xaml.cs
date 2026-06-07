@@ -25,6 +25,7 @@ namespace InterfacePuissance4
         // Chrono UI (indépendant du Chrono interne à Partie)
         private int _chronoRestant = 0;
         private int _previousJoueurIndex = -1;
+        private int _previousNumTour = -1;
         private DispatcherTimer? _timerChrono;
         private DispatcherTimer? _timerPause;
 
@@ -274,9 +275,11 @@ namespace InterfacePuissance4
             CardJoueur1.BorderBrush = idx == 0 ? accent : Brushes.Transparent;
             CardJoueur2.BorderBrush = idx == 1 ? accent : Brushes.Transparent;
 
-            // Réinitialiser le décompte affiché quand le tour change
-            if (_timerChrono != null && idx != _previousJoueurIndex)
+            // Réinitialiser le décompte affiché à chaque nouveau tour (y compris si l'IA joue
+            // avant le prochain cycle de polling de 150 ms, ce qui ferait rater le changement d'index).
+            if (_timerChrono != null && _partie.NumTour != _previousNumTour)
             {
+                _previousNumTour     = _partie.NumTour;
                 _previousJoueurIndex = idx;
                 _chronoRestant       = UiState.ConfigurationPartie?.TempsLimiteParTour ?? 0;
                 TxtTemps.Text        = _chronoRestant + "s";
