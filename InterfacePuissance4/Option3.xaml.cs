@@ -11,14 +11,14 @@ namespace InterfacePuissance4
 
         private void BtnPrecedent_Click(object sender, RoutedEventArgs e)
         {
-            var w = new Option2();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new Option2();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
 
         private void BtnSauvegarderFermer_Click(object sender, RoutedEventArgs e)
         {
-            var w = new MenuPrincipal();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new MenuPrincipal();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
     }
 }

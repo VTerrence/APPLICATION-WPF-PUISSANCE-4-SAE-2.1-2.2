@@ -81,69 +81,69 @@ namespace InterfacePuissance4
         {
             if (CouleurJ1_Rouge == null) return;
 
-            var selectionBrush = Application.Current.Resources["SelectionBrush"] as Brush ?? Brushes.Blue;
-            var thickness = new Thickness(2);
-            var none = new Thickness(0);
+            var brosseSelection = Application.Current.Resources["SelectionBrush"] as Brush ?? Brushes.Blue;
+            var epaisseur = new Thickness(2);
+            var aucune = new Thickness(0);
 
-            CouleurJ1_Rouge.BorderBrush  = Brushes.Transparent; CouleurJ1_Rouge.BorderThickness  = none;
-            CouleurJ1_Cyan.BorderBrush   = Brushes.Transparent; CouleurJ1_Cyan.BorderThickness   = none;
-            CouleurJ1_Vert.BorderBrush   = Brushes.Transparent; CouleurJ1_Vert.BorderThickness   = none;
-            CouleurJ1_Gris.BorderBrush   = Brushes.Transparent; CouleurJ1_Gris.BorderThickness   = none;
-            CouleurJ2_Jaune.BorderBrush  = Brushes.Transparent; CouleurJ2_Jaune.BorderThickness  = none;
-            CouleurJ2_Violet.BorderBrush = Brushes.Transparent; CouleurJ2_Violet.BorderThickness = none;
-            CouleurJ2_Orange.BorderBrush = Brushes.Transparent; CouleurJ2_Orange.BorderThickness = none;
-            CouleurJ2_Rose.BorderBrush   = Brushes.Transparent; CouleurJ2_Rose.BorderThickness   = none;
+            CouleurJ1_Rouge.BorderBrush  = Brushes.Transparent; CouleurJ1_Rouge.BorderThickness  = aucune;
+            CouleurJ1_Cyan.BorderBrush   = Brushes.Transparent; CouleurJ1_Cyan.BorderThickness   = aucune;
+            CouleurJ1_Vert.BorderBrush   = Brushes.Transparent; CouleurJ1_Vert.BorderThickness   = aucune;
+            CouleurJ1_Gris.BorderBrush   = Brushes.Transparent; CouleurJ1_Gris.BorderThickness   = aucune;
+            CouleurJ2_Jaune.BorderBrush  = Brushes.Transparent; CouleurJ2_Jaune.BorderThickness  = aucune;
+            CouleurJ2_Violet.BorderBrush = Brushes.Transparent; CouleurJ2_Violet.BorderThickness = aucune;
+            CouleurJ2_Orange.BorderBrush = Brushes.Transparent; CouleurJ2_Orange.BorderThickness = aucune;
+            CouleurJ2_Rose.BorderBrush   = Brushes.Transparent; CouleurJ2_Rose.BorderThickness   = aucune;
 
-            if (UiState.CouleurJoueur1 == "Rouge")  { CouleurJ1_Rouge.BorderBrush  = selectionBrush; CouleurJ1_Rouge.BorderThickness  = thickness; }
-            else if (UiState.CouleurJoueur1 == "Cyan")  { CouleurJ1_Cyan.BorderBrush   = selectionBrush; CouleurJ1_Cyan.BorderThickness   = thickness; }
-            else if (UiState.CouleurJoueur1 == "Vert")  { CouleurJ1_Vert.BorderBrush   = selectionBrush; CouleurJ1_Vert.BorderThickness   = thickness; }
-            else if (UiState.CouleurJoueur1 == "Gris")  { CouleurJ1_Gris.BorderBrush   = selectionBrush; CouleurJ1_Gris.BorderThickness   = thickness; }
+            if (UiState.CouleurJoueur1 == "Rouge")  { CouleurJ1_Rouge.BorderBrush  = brosseSelection; CouleurJ1_Rouge.BorderThickness  = epaisseur; }
+            else if (UiState.CouleurJoueur1 == "Cyan")  { CouleurJ1_Cyan.BorderBrush   = brosseSelection; CouleurJ1_Cyan.BorderThickness   = epaisseur; }
+            else if (UiState.CouleurJoueur1 == "Vert")  { CouleurJ1_Vert.BorderBrush   = brosseSelection; CouleurJ1_Vert.BorderThickness   = epaisseur; }
+            else if (UiState.CouleurJoueur1 == "Gris")  { CouleurJ1_Gris.BorderBrush   = brosseSelection; CouleurJ1_Gris.BorderThickness   = epaisseur; }
 
-            if (UiState.CouleurJoueur2 == "Jaune")  { CouleurJ2_Jaune.BorderBrush  = selectionBrush; CouleurJ2_Jaune.BorderThickness  = thickness; }
-            else if (UiState.CouleurJoueur2 == "Violet") { CouleurJ2_Violet.BorderBrush = selectionBrush; CouleurJ2_Violet.BorderThickness = thickness; }
-            else if (UiState.CouleurJoueur2 == "Orange") { CouleurJ2_Orange.BorderBrush = selectionBrush; CouleurJ2_Orange.BorderThickness = thickness; }
-            else if (UiState.CouleurJoueur2 == "Rose")   { CouleurJ2_Rose.BorderBrush   = selectionBrush; CouleurJ2_Rose.BorderThickness   = thickness; }
+            if (UiState.CouleurJoueur2 == "Jaune")  { CouleurJ2_Jaune.BorderBrush  = brosseSelection; CouleurJ2_Jaune.BorderThickness  = epaisseur; }
+            else if (UiState.CouleurJoueur2 == "Violet") { CouleurJ2_Violet.BorderBrush = brosseSelection; CouleurJ2_Violet.BorderThickness = epaisseur; }
+            else if (UiState.CouleurJoueur2 == "Orange") { CouleurJ2_Orange.BorderBrush = brosseSelection; CouleurJ2_Orange.BorderThickness = epaisseur; }
+            else if (UiState.CouleurJoueur2 == "Rose")   { CouleurJ2_Rose.BorderBrush   = brosseSelection; CouleurJ2_Rose.BorderThickness   = epaisseur; }
         }
 
         private void UpdateFormeBorders()
         {
             if (FormeJeton_Cercle == null) return;
 
-            var selectionBrush = Application.Current.Resources["SelectionBrush"] as Brush ?? Brushes.Blue;
-            var thickness = new Thickness(2);
-            var none = new Thickness(0);
+            var brosseSelection = Application.Current.Resources["SelectionBrush"] as Brush ?? Brushes.Blue;
+            var epaisseur = new Thickness(2);
+            var aucune = new Thickness(0);
 
-            FormeJeton_Cercle.BorderBrush  = Brushes.Transparent; FormeJeton_Cercle.BorderThickness  = none;
-            FormeJeton_Losange.BorderBrush = Brushes.Transparent; FormeJeton_Losange.BorderThickness = none;
-            FormeJeton_Carre.BorderBrush   = Brushes.Transparent; FormeJeton_Carre.BorderThickness   = none;
+            FormeJeton_Cercle.BorderBrush  = Brushes.Transparent; FormeJeton_Cercle.BorderThickness  = aucune;
+            FormeJeton_Losange.BorderBrush = Brushes.Transparent; FormeJeton_Losange.BorderThickness = aucune;
+            FormeJeton_Carre.BorderBrush   = Brushes.Transparent; FormeJeton_Carre.BorderThickness   = aucune;
 
-            if (UiState.FormeJeton == "Cercle")       { FormeJeton_Cercle.BorderBrush  = selectionBrush; FormeJeton_Cercle.BorderThickness  = thickness; }
-            else if (UiState.FormeJeton == "Losange") { FormeJeton_Losange.BorderBrush = selectionBrush; FormeJeton_Losange.BorderThickness = thickness; }
-            else if (UiState.FormeJeton == "Carre")   { FormeJeton_Carre.BorderBrush   = selectionBrush; FormeJeton_Carre.BorderThickness   = thickness; }
+            if (UiState.FormeJeton == "Cercle")       { FormeJeton_Cercle.BorderBrush  = brosseSelection; FormeJeton_Cercle.BorderThickness  = epaisseur; }
+            else if (UiState.FormeJeton == "Losange") { FormeJeton_Losange.BorderBrush = brosseSelection; FormeJeton_Losange.BorderThickness = epaisseur; }
+            else if (UiState.FormeJeton == "Carre")   { FormeJeton_Carre.BorderBrush   = brosseSelection; FormeJeton_Carre.BorderThickness   = epaisseur; }
         }
 
-        private void ApplyColorPreview(int playerNum)
+        private void ApplyColorPreview(int numeroJoueur)
         {
             // Récupérer la couleur et l'appliquer
-            var color = UiState.GetColorForPlayer(playerNum);
-            var brush = new SolidColorBrush(color);
+            var couleur = UiState.GetColorForPlayer(numeroJoueur);
+            var brosse = new SolidColorBrush(couleur);
 
-            if (playerNum == 1)
-                Application.Current.Resources["Player1Color"] = brush;
+            if (numeroJoueur == 1)
+                Application.Current.Resources["Player1Color"] = brosse;
             else
-                Application.Current.Resources["Player2Color"] = brush;
+                Application.Current.Resources["Player2Color"] = brosse;
         }
 
         private void BtnMenu_Click(object sender, RoutedEventArgs e)
         {
-            var w = new MenuPrincipal();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new MenuPrincipal();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
 
         private void BtnSuivant_Click(object sender, RoutedEventArgs e)
         {
-            var w = new Option2();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new Option2();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
     }
 }

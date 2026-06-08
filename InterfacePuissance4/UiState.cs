@@ -114,7 +114,7 @@ namespace InterfacePuissance4
 
         private static void ApplyHighContrast()
         {
-            SetThemeResources(highContrast: true);
+            SetThemeResources(contrasteEleve: true);
         }
 
         private static void ApplyTheme()
@@ -122,60 +122,60 @@ namespace InterfacePuissance4
             SetThemeResources();
         }
 
-        private static void SetThemeResources(bool highContrast = false)
+        private static void SetThemeResources(bool contrasteEleve = false)
         {
-            var resources = Application.Current.Resources;
+            var ressources = Application.Current.Resources;
 
-            if (highContrast || _theme == "ContrasteEleve")
+            if (contrasteEleve || _theme == "ContrasteEleve")
             {
                 // Thème haute visibilité
-                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));
-                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(30, 30, 30));
-                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(200, 200, 200));
-                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(255, 255, 0));
-                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 0));
-                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(100, 100, 0));
+                ressources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));
+                ressources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+                ressources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
+                ressources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(200, 200, 200));
+                ressources["AccentColor"] = new SolidColorBrush(Color.FromRgb(220, 200, 90));
+                ressources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(220, 200, 90));
+                ressources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(90, 80, 30));
             }
             else if (_theme == "Sombre")
             {
                 // Thème sombre
-                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(26, 26, 46));
-                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(40, 40, 60));
-                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(230, 230, 240));
-                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(150, 150, 170));
-                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(100, 200, 255));
-                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(150, 220, 255));
-                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(60, 100, 140));
+                ressources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(26, 26, 46));
+                ressources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(40, 40, 60));
+                ressources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(230, 230, 240));
+                ressources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(150, 150, 170));
+                ressources["AccentColor"] = new SolidColorBrush(Color.FromRgb(100, 200, 255));
+                ressources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(150, 220, 255));
+                ressources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(60, 100, 140));
             }
             else if (_theme == "Retro")
             {
                 // Thème rétro
-                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(20, 20, 20));
-                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(255, 215, 0));
-                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));
-                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(50, 50, 50));
-                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(255, 140, 0));
-                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(255, 100, 0));
-                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(200, 100, 0));
+                ressources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(20, 20, 20));
+                ressources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(255, 215, 0));
+                ressources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));
+                ressources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(50, 50, 50));
+                ressources["AccentColor"] = new SolidColorBrush(Color.FromRgb(255, 140, 0));
+                ressources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(255, 100, 0));
+                ressources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(200, 100, 0));
             }
             else // Clair (défaut)
             {
-                resources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(245, 245, 250));
-                resources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-                resources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(26, 26, 46));
-                resources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(100, 100, 128));
-                resources["AccentColor"] = new SolidColorBrush(Color.FromRgb(70, 130, 255));
-                resources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(100, 150, 255));
-                resources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(224, 232, 255));
+                ressources["BackgroundColor"] = new SolidColorBrush(Color.FromRgb(245, 245, 250));
+                ressources["SurfaceColor"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
+                ressources["TextPrimary"] = new SolidColorBrush(Color.FromRgb(26, 26, 46));
+                ressources["TextSecondary"] = new SolidColorBrush(Color.FromRgb(100, 100, 128));
+                ressources["AccentColor"] = new SolidColorBrush(Color.FromRgb(70, 130, 255));
+                ressources["SelectionBrush"] = new SolidColorBrush(Color.FromRgb(100, 150, 255));
+                ressources["AccentSecondary"] = new SolidColorBrush(Color.FromRgb(224, 232, 255));
             }
         }
 
         // ── Récupérer les couleurs des joueurs ────────────────────────
-        public static Color GetColorForPlayer(int playerNumber)
+        public static Color GetColorForPlayer(int numeroJoueur)
         {
-            string colorName = playerNumber == 1 ? CouleurJoueur1 : CouleurJoueur2;
-            return colorName switch
+            string nomCouleur = numeroJoueur == 1 ? CouleurJoueur1 : CouleurJoueur2;
+            return nomCouleur switch
             {
                 "Rouge" => Color.FromRgb(233, 69, 96),
                 "Cyan" => Color.FromRgb(0, 188, 212),
@@ -212,20 +212,20 @@ namespace InterfacePuissance4
             catch { }
         }
 
-        private static void InvalidateVisualTree(DependencyObject obj)
+        private static void InvalidateVisualTree(DependencyObject element)
         {
-            if (obj is FrameworkElement fe)
+            if (element is FrameworkElement elementGraphique)
             {
-                fe.InvalidateMeasure();
-                fe.InvalidateArrange();
-                fe.InvalidateVisual();
+                elementGraphique.InvalidateMeasure();
+                elementGraphique.InvalidateArrange();
+                elementGraphique.InvalidateVisual();
             }
 
-            int childCount = VisualTreeHelper.GetChildrenCount(obj);
-            for (int i = 0; i < childCount; i++)
+            int nombreEnfants = VisualTreeHelper.GetChildrenCount(element);
+            for (int i = 0; i < nombreEnfants; i++)
             {
-                DependencyObject child = VisualTreeHelper.GetChild(obj, i);
-                InvalidateVisualTree(child);
+                DependencyObject enfant = VisualTreeHelper.GetChild(element, i);
+                InvalidateVisualTree(enfant);
             }
         }
     }

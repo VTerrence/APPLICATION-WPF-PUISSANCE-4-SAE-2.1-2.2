@@ -11,14 +11,14 @@ namespace InterfacePuissance4
 
         private void BtnRejouer_Click(object sender, RoutedEventArgs e)
         {
-            var w = new ParametresPartie();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new ParametresPartie();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
 
         private void BtnQuitter_Click(object sender, RoutedEventArgs e)
         {
-            var w = new MenuPrincipal();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new MenuPrincipal();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
     }
 }

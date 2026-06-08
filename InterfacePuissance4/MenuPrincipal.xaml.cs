@@ -21,7 +21,7 @@ namespace InterfacePuissance4
 
         private void BtnNouvellePartie_Click(object sender, RoutedEventArgs e)
         {
-            WindowHelper.OpenWindow(this, new SelectionMode(), closeFrom: true);
+            WindowHelper.OpenWindow(this, new SelectionMode(), fermerSource: true);
         }
 
         private void BtnReprendre_Click(object sender, RoutedEventArgs e)
@@ -31,7 +31,7 @@ namespace InterfacePuissance4
 
         private void BtnOptions_Click(object sender, RoutedEventArgs e)
         {
-            WindowHelper.OpenWindow(this, new Option1(), closeFrom: true);
+            WindowHelper.OpenWindow(this, new Option1(), fermerSource: true);
         }
 
         private void BtnQuitter_Click(object sender, RoutedEventArgs e)

@@ -18,7 +18,7 @@ namespace InterfacePuissance4
         private volatile int _colonneEnAttente = -1;
         private readonly List<Button> _boutonsFleches = new();
         private bool _jeuEnCours = false;
-        private Ellipse[,] _cellules = new Ellipse[0, 0];
+        private Shape[,] _cellules = new Shape[0, 0];
         private int _nbLignes;
         private int _nbColonnes;
 
@@ -56,8 +56,8 @@ namespace InterfacePuissance4
             _partie = UiState.PartieCourante;
 
             // Délégués de la Partie
-            _partie.NotifierFinManche = idx =>
-                Dispatcher.Invoke(() => AfficherFinPartie(idx));
+            _partie.NotifierFinManche = indexGagnant =>
+                Dispatcher.Invoke(() => AfficherFinPartie(indexGagnant));
 
             _partie.DemanderRejouer = () =>
             {
@@ -73,14 +73,14 @@ namespace InterfacePuissance4
             // DemanderColonne pour chaque JoueurReel
             foreach (var joueur in _partie.Joueurs)
             {
-                if (joueur is JoueurReel jr)
+                if (joueur is JoueurReel joueurReel)
                 {
-                    jr.DemanderColonne = () =>
+                    joueurReel.DemanderColonne = () =>
                     {
                         Thread.Sleep(50); // évite le busy-spin
-                        int col = _colonneEnAttente;
+                        int colonne = _colonneEnAttente;
                         _colonneEnAttente = -1;
-                        return col;
+                        return colonne;
                     };
                 }
             }
@@ -89,14 +89,14 @@ namespace InterfacePuissance4
             InitialiserInfoJoueurs();
 
             // Timer de polling UI (150 ms) : met à jour la grille et l'indicateur de tour
-            var updateTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
-            updateTimer.Tick += (s, e) =>
+            var minuteurMiseAJour = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+            minuteurMiseAJour.Tick += (s, e) =>
             {
                 if (!_jeuEnCours) return;
                 MettreAJourGrille();
                 MettreAJourTour();
             };
-            updateTimer.Start();
+            minuteurMiseAJour.Start();
 
             // Overlays d'introduction
             if (UiState.AfficherRegles)
@@ -138,6 +138,34 @@ namespace InterfacePuissance4
             base.OnClosing(e);
         }
 
+        // Crée la forme graphique d'un jeton selon la préférence choisie dans les options
+        private static Shape CreerFormeJeton(double taille, Brush remplissage)
+        {
+            switch (UiState.FormeJeton)
+            {
+                case "Carre":
+                    return new Rectangle { Width = taille, Height = taille, Fill = remplissage };
+
+                case "Losange":
+                    return new Polygon
+                    {
+                        Width  = taille,
+                        Height = taille,
+                        Fill   = remplissage,
+                        Points = new PointCollection
+                        {
+                            new Point(taille / 2, 0),
+                            new Point(taille, taille / 2),
+                            new Point(taille / 2, taille),
+                            new Point(0, taille / 2)
+                        }
+                    };
+
+                default: // "Cercle"
+                    return new Ellipse { Width = taille, Height = taille, Fill = remplissage };
+            }
+        }
+
         // ── Initialisation ───────────────────────────────────────────────────
         private void InitialiserGrille()
         {
@@ -147,40 +175,35 @@ namespace InterfacePuissance4
             GrilleJeu.Rows    = _nbLignes;
             GrilleJeu.Columns = _nbColonnes;
             PanelFleches.Columns = _nbColonnes;
-            _cellules = new Ellipse[_nbLignes, _nbColonnes];
+            _cellules = new Shape[_nbLignes, _nbColonnes];
 
-            var accentBrush = (Brush)FindResource("AccentColor");
+            var brosseAccent = (Brush)FindResource("AccentColor");
 
-            for (int c = 0; c < _nbColonnes; c++)
+            for (int colonne = 0; colonne < _nbColonnes; colonne++)
             {
-                var btn = new Button
+                var bouton = new Button
                 {
                     Content         = "▼",
                     Height          = 36,
                     Margin          = new Thickness(3),
-                    Background      = accentBrush,
+                    Background      = brosseAccent,
                     Foreground      = Brushes.White,
                     BorderThickness = new Thickness(0),
-                    Tag             = c
+                    Tag             = colonne
                 };
-                btn.Click += BtnFleche_Click;
-                _boutonsFleches.Add(btn);
-                PanelFleches.Children.Add(btn);
+                bouton.Click += BtnFleche_Click;
+                _boutonsFleches.Add(bouton);
+                PanelFleches.Children.Add(bouton);
             }
 
-            for (int l = 0; l < _nbLignes; l++)
+            for (int ligne = 0; ligne < _nbLignes; ligne++)
             {
-                for (int c = 0; c < _nbColonnes; c++)
+                for (int colonne = 0; colonne < _nbColonnes; colonne++)
                 {
-                    var ellipse = new Ellipse
-                    {
-                        Width  = 36,
-                        Height = 36,
-                        Margin = new Thickness(3),
-                        Fill   = BrushVide
-                    };
-                    _cellules[l, c] = ellipse;
-                    GrilleJeu.Children.Add(ellipse);
+                    var jeton = CreerFormeJeton(36, BrushVide);
+                    jeton.Margin = new Thickness(3);
+                    _cellules[ligne, colonne] = jeton;
+                    GrilleJeu.Children.Add(jeton);
                 }
             }
 
@@ -190,18 +213,18 @@ namespace InterfacePuissance4
         // Taille minimale = sidebar (220) + zone jeu calculée selon la grille
         private void AjusterTailleMinimale()
         {
-            const double cellSize    = 42;  // 36px + 3px margin * 2
-            const double gridPadding = 32;  // BorderGrille margin 8*2 + GrilleJeu margin 8*2
-            const double arrowRow    = 44;  // bouton 36 + marges
-            const double headerRow   = 46;  // header du tour
-            const double sidebarW    = 220;
-            const double windowChrome = 40; // barre de titre + bordures
+            const double tailleCase         = 42;  // 36px + 3px margin * 2
+            const double margeGrille        = 32;  // BorderGrille margin 8*2 + GrilleJeu margin 8*2
+            const double ligneFleches       = 44;  // bouton 36 + marges
+            const double ligneEntete        = 46;  // header du tour
+            const double largeurBarreLaterale = 220;
+            const double decorationFenetre  = 40; // barre de titre + bordures
 
-            double gameW = _nbColonnes * cellSize + gridPadding;
-            double gameH = _nbLignes   * cellSize + gridPadding + arrowRow + headerRow;
+            double largeurJeu = _nbColonnes * tailleCase + margeGrille;
+            double hauteurJeu = _nbLignes   * tailleCase + margeGrille + ligneFleches + ligneEntete;
 
-            MinWidth  = gameW + sidebarW + windowChrome;
-            MinHeight = gameH + windowChrome;
+            MinWidth  = largeurJeu + largeurBarreLaterale + decorationFenetre;
+            MinHeight = hauteurJeu + decorationFenetre;
 
             if (Width  < MinWidth)  Width  = MinWidth;
             if (Height < MinHeight) Height = MinHeight;
@@ -221,10 +244,10 @@ namespace InterfacePuissance4
                 ? "IA - " + DifficulteVersNom(UiState.ConfigurationPartie?.DifficulteIA ?? 2)
                 : "Joueur 2";
 
-            var config = UiState.ConfigurationPartie;
-            if (config is { ChronoActif: true })
+            var configuration = UiState.ConfigurationPartie;
+            if (configuration is { ChronoActif: true })
             {
-                _chronoRestant       = config.TempsLimiteParTour;
+                _chronoRestant       = configuration.TempsLimiteParTour;
                 _previousJoueurIndex = 0;
                 TxtTemps.Text        = _chronoRestant + "s";
 
@@ -250,11 +273,11 @@ namespace InterfacePuissance4
         private void MettreAJourGrille()
         {
             var grille = _partie.LePlateau.Grille;
-            for (int l = 0; l < _nbLignes; l++)
+            for (int ligne = 0; ligne < _nbLignes; ligne++)
             {
-                for (int c = 0; c < _nbColonnes; c++)
+                for (int colonne = 0; colonne < _nbColonnes; colonne++)
                 {
-                    _cellules[l, c].Fill = grille[l, c] switch
+                    _cellules[ligne, colonne].Fill = grille[ligne, colonne] switch
                     {
                         1 => _brushJ1,
                         2 => _brushJ2,
@@ -266,21 +289,21 @@ namespace InterfacePuissance4
 
         private void MettreAJourTour()
         {
-            int idx  = _partie.IndexJoueurCourant;
-            string nom = idx == 0 ? TxtNomJ1.Text : TxtNomJ2.Text;
+            int indexJoueurCourant  = _partie.IndexJoueurCourant;
+            string nom = indexJoueurCourant == 0 ? TxtNomJ1.Text : TxtNomJ2.Text;
             TxtTourJoueur.Text     = $"Tour de {nom}";
-            EllipseTourJoueur.Fill = idx == 0 ? _brushJ1 : _brushJ2;
+            EllipseTourJoueur.Fill = indexJoueurCourant == 0 ? _brushJ1 : _brushJ2;
 
             var accent = (Brush)FindResource("AccentColor");
-            CardJoueur1.BorderBrush = idx == 0 ? accent : Brushes.Transparent;
-            CardJoueur2.BorderBrush = idx == 1 ? accent : Brushes.Transparent;
+            CardJoueur1.BorderBrush = indexJoueurCourant == 0 ? accent : Brushes.Transparent;
+            CardJoueur2.BorderBrush = indexJoueurCourant == 1 ? accent : Brushes.Transparent;
 
             // Réinitialiser le décompte affiché à chaque nouveau tour (y compris si l'IA joue
             // avant le prochain cycle de polling de 150 ms, ce qui ferait rater le changement d'index).
             if (_timerChrono != null && _partie.NumTour != _previousNumTour)
             {
                 _previousNumTour     = _partie.NumTour;
-                _previousJoueurIndex = idx;
+                _previousJoueurIndex = indexJoueurCourant;
                 _chronoRestant       = UiState.ConfigurationPartie?.TempsLimiteParTour ?? 0;
                 TxtTemps.Text        = _chronoRestant + "s";
             }
@@ -324,9 +347,9 @@ namespace InterfacePuissance4
         // ── Handlers ─────────────────────────────────────────────────────────
         private void BtnFleche_Click(object sender, RoutedEventArgs e)
         {
-            int col = (int)((Button)sender).Tag;
-            _colonneSelectionnee = col;
-            _colonneEnAttente    = col;
+            int colonne = (int)((Button)sender).Tag;
+            _colonneSelectionnee = colonne;
+            _colonneEnAttente    = colonne;
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)

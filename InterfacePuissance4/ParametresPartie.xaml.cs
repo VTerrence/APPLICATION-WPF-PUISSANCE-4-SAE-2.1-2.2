@@ -29,7 +29,7 @@ namespace InterfacePuissance4
         private void UpdateDifficulte(object sender)
         {
             var surface = (Brush)FindResource("SurfaceColor");
-            var selectionBrush = TryFindResource("SelectionBrush") as Brush
+            var brosseSelection = TryFindResource("SelectionBrush") as Brush
                               ?? TryFindResource("AccentColor") as Brush
                               ?? Brushes.Blue;
 
@@ -38,9 +38,9 @@ namespace InterfacePuissance4
             BtnDifficile.Background = surface;
             BtnExpert.Background    = surface;
 
-            var btn = (Button)sender;
-            btn.Background     = selectionBrush;
-            difficulteSelectee = (string)btn.Content;
+            var bouton = (Button)sender;
+            bouton.Background     = brosseSelection;
+            difficulteSelectee = (string)bouton.Content;
         }
 
         private void BtnDifficulte_Click(object sender, RoutedEventArgs e)
@@ -70,8 +70,8 @@ namespace InterfacePuissance4
         {
             if (LblTemps == null)
                 return;
-            int v = (int)e.NewValue;
-            LblTemps.Text = v == 0 ? "∞" : v + "s";
+            int valeur = (int)e.NewValue;
+            LblTemps.Text = valeur == 0 ? "∞" : valeur + "s";
         }
 
         private void BtnJouer_Click(object sender, RoutedEventArgs e)
@@ -111,18 +111,18 @@ namespace InterfacePuissance4
             UiState.ConfigurationPartie = config;
             UiState.PartieCourante      = partie;
 
-            WindowHelper.OpenWindow(this, new FenetreJeu(), closeFrom: true);
+            WindowHelper.OpenWindow(this, new FenetreJeu(), fermerSource: true);
         }
 
 
         private void BtnPrecedent_Click(object sender, RoutedEventArgs e)
         {
-            WindowHelper.OpenWindow(this, new SelectionMode(), closeFrom: true);
+            WindowHelper.OpenWindow(this, new SelectionMode(), fermerSource: true);
         }
 
         private void BtnMenu_Click(object sender, RoutedEventArgs e)
         {
-            WindowHelper.OpenWindow(this, new MenuPrincipal(), closeFrom: true);
+            WindowHelper.OpenWindow(this, new MenuPrincipal(), fermerSource: true);
         }
     }
 }

@@ -54,21 +54,21 @@ namespace InterfacePuissance4
 
         private void Theme_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            if (sender is not Border border || ThemeClair == null) return;
+            if (sender is not Border bordure || ThemeClair == null) return;
 
-            if (border == ThemeClair)
+            if (bordure == ThemeClair)
             {
                 UiState.Theme = "Clair";
             }
-            else if (border == ThemeSombre)
+            else if (bordure == ThemeSombre)
             {
                 UiState.Theme = "Sombre";
             }
-            else if (border == ThemeRetro)
+            else if (bordure == ThemeRetro)
             {
                 UiState.Theme = "Retro";
             }
-            else if (border == ThemeContraste)
+            else if (bordure == ThemeContraste)
             {
                 UiState.Theme = "ContrasteEleve";
             }
@@ -80,27 +80,27 @@ namespace InterfacePuissance4
         {
             if (ThemeClair == null) return;
 
-            var selectionBrush = Application.Current.Resources["SelectionBrush"] as System.Windows.Media.Brush 
+            var brosseSelection = Application.Current.Resources["SelectionBrush"] as System.Windows.Media.Brush 
                 ?? System.Windows.Media.Brushes.Blue;
-            var secondaryBrush = Application.Current.Resources["TextSecondary"] as System.Windows.Media.Brush 
+            var brosseSecondaire = Application.Current.Resources["TextSecondary"] as System.Windows.Media.Brush 
                 ?? System.Windows.Media.Brushes.Gray;
 
-            ThemeClair.BorderBrush = UiState.Theme == "Clair" ? selectionBrush : secondaryBrush;
-            ThemeSombre.BorderBrush = UiState.Theme == "Sombre" ? selectionBrush : secondaryBrush;
-            ThemeRetro.BorderBrush = UiState.Theme == "Retro" ? selectionBrush : secondaryBrush;
-            ThemeContraste.BorderBrush = UiState.Theme == "ContrasteEleve" ? selectionBrush : secondaryBrush;
+            ThemeClair.BorderBrush = UiState.Theme == "Clair" ? brosseSelection : brosseSecondaire;
+            ThemeSombre.BorderBrush = UiState.Theme == "Sombre" ? brosseSelection : brosseSecondaire;
+            ThemeRetro.BorderBrush = UiState.Theme == "Retro" ? brosseSelection : brosseSecondaire;
+            ThemeContraste.BorderBrush = UiState.Theme == "ContrasteEleve" ? brosseSelection : brosseSecondaire;
         }
 
         private void BtnPrecedent_Click(object sender, RoutedEventArgs e)
         {
-            var w = new Option1();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new Option1();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
 
         private void BtnSuivant_Click(object sender, RoutedEventArgs e)
         {
-            var w = new Option3();
-            WindowHelper.OpenWindow(this, w, closeFrom: true);
+            var fenetre = new Option3();
+            WindowHelper.OpenWindow(this, fenetre, fermerSource: true);
         }
     }
 }

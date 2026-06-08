@@ -5,22 +5,22 @@ namespace InterfacePuissance4
     public static class WindowHelper
     {
         /// <summary>
-        /// Ouvre la fenêtre "to" à la même position que "from" et ferme "from" si demandé.
+        /// Ouvre la fenêtre "fenetreCible" à la même position que "fenetreSource" et ferme "fenetreSource" si demandé.
         /// </summary>
-        public static void OpenWindow(Window from, Window to, bool closeFrom = true)
+        public static void OpenWindow(Window fenetreSource, Window fenetreCible, bool fermerSource = true)
         {
-            if (from != null)
+            if (fenetreSource != null)
             {
-                to.WindowStartupLocation = WindowStartupLocation.Manual;
-                to.Left = from.Left;
-                to.Top = from.Top;
-                to.WindowState = from.WindowState;
+                fenetreCible.WindowStartupLocation = WindowStartupLocation.Manual;
+                fenetreCible.Left = fenetreSource.Left;
+                fenetreCible.Top = fenetreSource.Top;
+                fenetreCible.WindowState = fenetreSource.WindowState;
             }
 
-            to.Show();
+            fenetreCible.Show();
 
-            if (closeFrom && from != null)
-                from.Close();
+            if (fermerSource && fenetreSource != null)
+                fenetreSource.Close();
         }
     }
 }
