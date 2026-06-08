@@ -41,6 +41,8 @@
                 Content="Quitter"
                 Style="{StaticResource GhostButton}"
                 Width="280"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource TextSecondary}"
                 Click="BtnQuitter_Click"/>
 
     </StackPanel>

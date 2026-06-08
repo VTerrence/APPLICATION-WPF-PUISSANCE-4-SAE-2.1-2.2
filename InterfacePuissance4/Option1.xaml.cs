@@ -81,8 +81,9 @@ namespace InterfacePuissance4
         {
             if (CouleurJ1_Rouge == null) return;
 
-            var brosseSelection = Application.Current.Resources["SelectionBrush"] as Brush ?? Brushes.Blue;
-            var epaisseur = new Thickness(2);
+            // Couleur de contour adaptée au thème (noir en mode clair, blanc sinon)
+            var brosseContour = Application.Current.Resources["SelectionBorderBrush"] as Brush ?? Brushes.White;
+            var epaisseur = new Thickness(3);
             var aucune = new Thickness(0);
 
             CouleurJ1_Rouge.BorderBrush  = Brushes.Transparent; CouleurJ1_Rouge.BorderThickness  = aucune;
@@ -94,32 +95,33 @@ namespace InterfacePuissance4
             CouleurJ2_Orange.BorderBrush = Brushes.Transparent; CouleurJ2_Orange.BorderThickness = aucune;
             CouleurJ2_Rose.BorderBrush   = Brushes.Transparent; CouleurJ2_Rose.BorderThickness   = aucune;
 
-            if (UiState.CouleurJoueur1 == "Rouge")  { CouleurJ1_Rouge.BorderBrush  = brosseSelection; CouleurJ1_Rouge.BorderThickness  = epaisseur; }
-            else if (UiState.CouleurJoueur1 == "Cyan")  { CouleurJ1_Cyan.BorderBrush   = brosseSelection; CouleurJ1_Cyan.BorderThickness   = epaisseur; }
-            else if (UiState.CouleurJoueur1 == "Vert")  { CouleurJ1_Vert.BorderBrush   = brosseSelection; CouleurJ1_Vert.BorderThickness   = epaisseur; }
-            else if (UiState.CouleurJoueur1 == "Gris")  { CouleurJ1_Gris.BorderBrush   = brosseSelection; CouleurJ1_Gris.BorderThickness   = epaisseur; }
+            if (UiState.CouleurJoueur1 == "Rouge")       { CouleurJ1_Rouge.BorderBrush  = brosseContour; CouleurJ1_Rouge.BorderThickness  = epaisseur; }
+            else if (UiState.CouleurJoueur1 == "Cyan")   { CouleurJ1_Cyan.BorderBrush   = brosseContour; CouleurJ1_Cyan.BorderThickness   = epaisseur; }
+            else if (UiState.CouleurJoueur1 == "Vert")   { CouleurJ1_Vert.BorderBrush   = brosseContour; CouleurJ1_Vert.BorderThickness   = epaisseur; }
+            else if (UiState.CouleurJoueur1 == "Gris")   { CouleurJ1_Gris.BorderBrush   = brosseContour; CouleurJ1_Gris.BorderThickness   = epaisseur; }
 
-            if (UiState.CouleurJoueur2 == "Jaune")  { CouleurJ2_Jaune.BorderBrush  = brosseSelection; CouleurJ2_Jaune.BorderThickness  = epaisseur; }
-            else if (UiState.CouleurJoueur2 == "Violet") { CouleurJ2_Violet.BorderBrush = brosseSelection; CouleurJ2_Violet.BorderThickness = epaisseur; }
-            else if (UiState.CouleurJoueur2 == "Orange") { CouleurJ2_Orange.BorderBrush = brosseSelection; CouleurJ2_Orange.BorderThickness = epaisseur; }
-            else if (UiState.CouleurJoueur2 == "Rose")   { CouleurJ2_Rose.BorderBrush   = brosseSelection; CouleurJ2_Rose.BorderThickness   = epaisseur; }
+            if (UiState.CouleurJoueur2 == "Jaune")       { CouleurJ2_Jaune.BorderBrush  = brosseContour; CouleurJ2_Jaune.BorderThickness  = epaisseur; }
+            else if (UiState.CouleurJoueur2 == "Violet") { CouleurJ2_Violet.BorderBrush = brosseContour; CouleurJ2_Violet.BorderThickness = epaisseur; }
+            else if (UiState.CouleurJoueur2 == "Orange") { CouleurJ2_Orange.BorderBrush = brosseContour; CouleurJ2_Orange.BorderThickness = epaisseur; }
+            else if (UiState.CouleurJoueur2 == "Rose")   { CouleurJ2_Rose.BorderBrush   = brosseContour; CouleurJ2_Rose.BorderThickness   = epaisseur; }
         }
 
         private void UpdateFormeBorders()
         {
             if (FormeJeton_Cercle == null) return;
 
-            var brosseSelection = Application.Current.Resources["SelectionBrush"] as Brush ?? Brushes.Blue;
-            var epaisseur = new Thickness(2);
+            // Blanc : toujours visible sur le fond AccentColor des swatches de forme
+            var brosseContour = Brushes.White;
+            var epaisseur = new Thickness(3);
             var aucune = new Thickness(0);
 
             FormeJeton_Cercle.BorderBrush  = Brushes.Transparent; FormeJeton_Cercle.BorderThickness  = aucune;
             FormeJeton_Losange.BorderBrush = Brushes.Transparent; FormeJeton_Losange.BorderThickness = aucune;
             FormeJeton_Carre.BorderBrush   = Brushes.Transparent; FormeJeton_Carre.BorderThickness   = aucune;
 
-            if (UiState.FormeJeton == "Cercle")       { FormeJeton_Cercle.BorderBrush  = brosseSelection; FormeJeton_Cercle.BorderThickness  = epaisseur; }
-            else if (UiState.FormeJeton == "Losange") { FormeJeton_Losange.BorderBrush = brosseSelection; FormeJeton_Losange.BorderThickness = epaisseur; }
-            else if (UiState.FormeJeton == "Carre")   { FormeJeton_Carre.BorderBrush   = brosseSelection; FormeJeton_Carre.BorderThickness   = epaisseur; }
+            if (UiState.FormeJeton == "Cercle")       { FormeJeton_Cercle.BorderBrush  = brosseContour; FormeJeton_Cercle.BorderThickness  = epaisseur; }
+            else if (UiState.FormeJeton == "Losange") { FormeJeton_Losange.BorderBrush = brosseContour; FormeJeton_Losange.BorderThickness = epaisseur; }
+            else if (UiState.FormeJeton == "Carre")   { FormeJeton_Carre.BorderBrush   = brosseContour; FormeJeton_Carre.BorderThickness   = epaisseur; }
         }
 
         private void ApplyColorPreview(int numeroJoueur)
