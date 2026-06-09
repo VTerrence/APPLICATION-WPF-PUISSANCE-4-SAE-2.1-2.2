@@ -1,7 +1,5 @@
 <Solution>
   <Project Path="BackEndPuissance4/BackEndPuissance4.csproj" />
   <Project Path="InterfacePuissance4/InterfacePuissance4.csproj" />
-  <Project Path="JoueurIA/JoueurIA.csproj" Id="bdf2990e-a4ff-4317-bd41-cb3a6a06c763" />
-  <Project Path="TestJoueurIA/TestJoueurIA.csproj" Id="432abde2-ff19-4814-a0c7-c80b0469ceb7" />
   <Project Path="TestsPuissance4/TestsPuissance4.csproj" />
 </Solution>

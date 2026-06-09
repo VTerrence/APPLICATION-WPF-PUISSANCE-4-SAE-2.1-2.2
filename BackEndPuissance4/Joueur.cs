@@ -81,7 +81,7 @@ namespace BackEndPuissance4
         /// Retourne le type du joueur pour la reconstruction lors d'une sauvegarde.
         /// </summary>
         /// <returns>0 pour un joueur réel, 1 pour une IA.</returns>
-        public int GetType()
+        public new int GetType()
         {
             return type;
         }
