@@ -17,6 +17,9 @@ namespace BackEndPuissance4
         // Distingue l'expiration du chrono de l'abandon volontaire du joueur.
         private volatile bool _tempsEcoule;
 
+        /// <summary>Compteur de tours, incrémenté au début de chaque tour. Permet à l'UI de détecter un nouveau tour même si l'IA joue avant le prochain cycle de polling.</summary>
+        public int NumTour { get; private set; } = 0;
+
         // ── Délégués pour l'interface utilisateur ─────────────────────────────
 
         /// <summary>Fourni par l'UI : demande si la partie doit être sauvegardée avant de quitter.</summary>
@@ -101,6 +104,7 @@ namespace BackEndPuissance4
         {
             while (!_veutQuitter)
             {
+                NumTour++;
                 Joueur joueurCourant = _joueurs[_indexJoueurCourant];
                 _tempsEcoule = false;
 
@@ -125,17 +129,21 @@ namespace BackEndPuissance4
                 }
 
                 // 2. Attend le coup du joueur (bloquant).
-                joueurCourant.JouerCoup(_lePlateau);
+                int nbPionsAvantCoup = _lePlateau.NbPionsPoses;
+                try { joueurCourant.JouerCoup(_lePlateau); } catch { PlacerPionAleatoire(joueurCourant.Id); }
 
                 // 3. Stoppe le chrono et la surveillance.
                 _chrono?.Stopper();
                 cts.Cancel();
                 cts.Dispose();
 
-                // 4. Pion aléatoire si le temps s'est écoulé.
+                // 4. Pion aléatoire si le temps s'est écoulé ET que JouerCoup n'en a pas déjà posé un.
+                //    (JoueurIA ne vérifie pas aAbandonne et place son pion avant de rendre la main,
+                //    ce qui provoquerait une double-pose si on appelait PlacerPionAleatoire sans vérifier.)
                 if (_tempsEcoule)
                 {
-                    PlacerPionAleatoire(joueurCourant.Id);
+                    if (_lePlateau.NbPionsPoses == nbPionsAvantCoup)
+                        PlacerPionAleatoire(joueurCourant.Id);
                     joueurCourant.ResetEtat();
                 }
 

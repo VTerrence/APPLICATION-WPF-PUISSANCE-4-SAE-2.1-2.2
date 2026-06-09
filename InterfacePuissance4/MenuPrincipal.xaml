@@ -1,0 +1,49 @@
+<Window x:Class="InterfacePuissance4.MenuPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InterfacePuissance4"
+        mc:Ignorable="d"
+        Title="Puissance 4" Height="500" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundColor}">
+
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+        <TextBlock Text="PUISSANCE 4"
+                   Style="{StaticResource Title}"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,40"/>
+
+            <Button x:Name="BtnNouvellePartie"
+                    Content="Nouvelle partie"
+                    Style="{StaticResource PrimaryButton}"
+                    Width="280"
+                    Margin="0,0,0,12"
+                    Click="BtnNouvellePartie_Click"/>
+
+        <Button x:Name="BtnReprendre"
+                Content="Reprendre une partie"
+                Style="{StaticResource SecondaryButton}"
+                Width="280"
+                Margin="0,0,0,12"
+                Click="BtnReprendre_Click"/>
+
+        <Button x:Name="BtnOptions"
+                Content="Options"
+                Style="{StaticResource SecondaryButton}"
+                Width="280"
+                Margin="0,0,0,12"
+                Click="BtnOptions_Click"/>
+
+        <Button x:Name="BtnQuitter"
+                Content="Quitter"
+                Style="{StaticResource GhostButton}"
+                Width="280"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource TextSecondary}"
+                Click="BtnQuitter_Click"/>
+
+    </StackPanel>
+</Window>

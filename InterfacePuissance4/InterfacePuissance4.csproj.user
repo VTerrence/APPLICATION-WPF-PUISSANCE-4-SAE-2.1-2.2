@@ -1,4 +1,27 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="FenetreJeu.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="FinPartie.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Option1.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Option2.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Option3.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="ParametresPartie.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="SelectionMode.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
 </Project>
