@@ -8,7 +8,8 @@
 
         <!-- ── Paramètres dynamiques ────────────────────────────────────────── -->
         <System:Double x:Key="FontSizeBase">16</System:Double>
-        <SolidColorBrush x:Key="SelectionBrush" Color="#FF6B8FFF"/>
+        <SolidColorBrush x:Key="SelectionBrush"       Color="#FF6B8FFF"/>
+        <SolidColorBrush x:Key="SelectionBorderBrush" Color="#000000"/><!-- noir par défaut (mode clair) -->
 
         <!-- ── Palette de couleurs (MODE CLAIR PAR DÉFAUT) ─────────────────── -->
         <SolidColorBrush x:Key="BackgroundColor"  Color="#F5F5FA"/>
@@ -128,7 +129,7 @@
         <Style x:Key="Title" TargetType="TextBlock">
             <Setter Property="FontSize"   Value="36"/>
             <Setter Property="FontWeight" Value="Black"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentColor}"/>
         </Style>
 
         <!-- ── Subtitle TextBlock ───────────────────────────────────────────── -->

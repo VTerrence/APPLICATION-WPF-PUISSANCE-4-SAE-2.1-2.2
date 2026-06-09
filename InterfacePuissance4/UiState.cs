@@ -125,53 +125,57 @@ namespace InterfacePuissance4
         private static void SetThemeResources(bool contrasteEleve = false)
         {
             var ressources = Application.Current.Resources;
+            string theme = (contrasteEleve || _theme == "ContrasteEleve") ? "ContrasteEleve" : _theme;
 
-            if (contrasteEleve || _theme == "ContrasteEleve")
+            switch (theme)
             {
-                // Thème haute visibilité
-                ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(0, 0, 0));
-                ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(30, 30, 30));
-                ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-                ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(200, 200, 200));
-                ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(220, 200, 90));
-                ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(220, 200, 90));
-                ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(90, 80, 30));
-                ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-            }
-            else if (_theme == "Sombre")
-            {
-                // Thème sombre
-                ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(26, 26, 46));
-                ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(40, 40, 60));
-                ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(230, 230, 240));
-                ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(180, 180, 205)); // était 150/150/170 → contraste trop faible sur fond sombre
-                ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(100, 200, 255));
-                ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(150, 220, 255));
-                ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(60, 100, 140));
-                ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-            }
-            else if (_theme == "Retro")
-            {
-                // Thème rétro
-                ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(20, 20, 20));
-                ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(255, 215, 0));
-                ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(0, 0, 0));
-                ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(200, 170, 60)); // était 50/50/50 → quasi invisible sur fond #141414
-                ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(255, 140, 0));
-                ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(255, 100, 0));
-                ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(200, 100, 0));
-                ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-            }
-            else // Clair (défaut)
-            {
-                ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(245, 245, 250));
-                ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(255, 255, 255));
-                ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(26, 26, 46));
-                ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(100, 100, 128));
-                ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(70, 130, 255));
-                ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(100, 150, 255));
-                ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(224, 232, 255));
-                ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(0, 0, 0));   // noir en mode clair
+                case "ContrasteEleve":
+                    // Thème haute visibilité
+                    ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(0,   0,   0  )); // #000000 ███ noir
+                    ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(30,  30,  30 )); // #1E1E1E ███ gris très sombre
+                    ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(255, 255, 255)); // #FFFFFF ░░░ blanc
+                    ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(200, 200, 200)); // #C8C8C8 ░░░ gris clair
+                    ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(220, 200, 90 )); // #DCC85A ███ jaune-or
+                    ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(220, 200, 90 )); // #DCC85A ███ jaune-or
+                    ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(90,  80,  30 )); // #5A501E ███ or sombre
+                    ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255)); // #FFFFFF ░░░ blanc
+                    break;
+
+                case "Sombre":
+                    // Thème sombre
+                    ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(26,  26,  46 )); // #1A1A2E ███ bleu très sombre
+                    ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(40,  40,  60 )); // #28283C ███ bleu sombre
+                    ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(230, 230, 240)); // #E6E6F0 ░░░ blanc cassé
+                    ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(180, 180, 205)); // #B4B4CD ░░░ gris-bleu clair
+                    ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(100, 200, 255)); // #64C8FF ░░░ bleu ciel
+                    ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(150, 220, 255)); // #96DCFF ░░░ bleu ciel clair
+                    ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(60,  100, 140)); // #3C648C ███ bleu moyen
+                    ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255)); // #FFFFFF ░░░ blanc
+                    break;
+
+                case "Retro":
+                    // Thème rétro
+                    // TextPrimary blanc sur fond sombre ✓ | blanc sur SurfaceColor or ✓
+                    ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(20,  20,  20 )); // #141414 ███ noir
+                    ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(255, 215, 0  )); // #FFD700 ███ or vif
+                    ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(255, 255, 255)); // #FFFFFF ░░░ blanc   ← visible sur fond sombre ET différent du SurfaceColor
+                    ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(200, 170, 60 )); // #C8AA3C ███ or tamisé
+                    ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(255, 140, 0  )); // #FF8C00 ███ orange
+                    ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(255, 100, 0  )); // #FF6400 ███ orange vif
+                    ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(200, 100, 0  )); // #C86400 ███ orange sombre
+                    ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(255, 255, 255)); // #FFFFFF ░░░ blanc
+                    break;
+
+                default: // Clair
+                    ressources["BackgroundColor"]      = new SolidColorBrush(Color.FromRgb(245, 245, 250)); // #F5F5FA ░░░ blanc cassé
+                    ressources["SurfaceColor"]         = new SolidColorBrush(Color.FromRgb(255, 255, 255)); // #FFFFFF ░░░ blanc
+                    ressources["TextPrimary"]          = new SolidColorBrush(Color.FromRgb(26,  26,  46 )); // #1A1A2E ███ bleu très sombre
+                    ressources["TextSecondary"]        = new SolidColorBrush(Color.FromRgb(100, 100, 128)); // #646480 ███ gris-bleu
+                    ressources["AccentColor"]          = new SolidColorBrush(Color.FromRgb(70,  130, 255)); // #4682FF ░░░ bleu
+                    ressources["SelectionBrush"]       = new SolidColorBrush(Color.FromRgb(100, 150, 255)); // #6496FF ░░░ bleu clair
+                    ressources["AccentSecondary"]      = new SolidColorBrush(Color.FromRgb(224, 232, 255)); // #E0E8FF ░░░ bleu très clair
+                    ressources["SelectionBorderBrush"] = new SolidColorBrush(Color.FromRgb(0,   0,   0  )); // #000000 ███ noir
+                    break;
             }
         }
 

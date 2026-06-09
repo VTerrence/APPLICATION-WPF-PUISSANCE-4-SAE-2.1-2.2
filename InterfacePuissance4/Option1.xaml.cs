@@ -110,8 +110,8 @@ namespace InterfacePuissance4
         {
             if (FormeJeton_Cercle == null) return;
 
-            // Blanc : toujours visible sur le fond AccentColor des swatches de forme
-            var brosseContour = Brushes.White;
+            // Couleur de contour adaptée au thème (noir en mode clair, blanc sinon)
+            var brosseContour = Application.Current.Resources["SelectionBorderBrush"] as Brush ?? Brushes.White;
             var epaisseur = new Thickness(3);
             var aucune = new Thickness(0);
 

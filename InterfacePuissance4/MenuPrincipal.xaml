@@ -16,12 +16,12 @@
                    HorizontalAlignment="Center"
                    Margin="0,0,0,40"/>
 
-        <Button x:Name="BtnNouvellePartie"
-                Content="Nouvelle partie"
-                Style="{StaticResource PrimaryButton}"
-                Width="280"
-                Margin="0,0,0,12"
-                Click="BtnNouvellePartie_Click"/>
+            <Button x:Name="BtnNouvellePartie"
+                    Content="Nouvelle partie"
+                    Style="{StaticResource PrimaryButton}"
+                    Width="280"
+                    Margin="0,0,0,12"
+                    Click="BtnNouvellePartie_Click"/>
 
         <Button x:Name="BtnReprendre"
                 Content="Reprendre une partie"
