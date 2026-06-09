@@ -98,8 +98,8 @@ namespace InterfacePuissance4
             };
             minuteurMiseAJour.Start();
 
-            // Overlays d'introduction
-            if (UiState.AfficherRegles)
+            // Overlays d'introduction (ignorés lors d'une reprise de sauvegarde)
+            if (UiState.AfficherRegles && !UiState.EstReprise)
             {
                 TxtReglesAligner.Text = _partie.LePlateau.Config.NbAligner.ToString();
                 TxtReglesTemps.Text = _partie.LePlateau.Config.ChronoActif
@@ -107,7 +107,7 @@ namespace InterfacePuissance4
                     : "∞";
                 OverlayRegles.Visibility = Visibility.Visible;
             }
-            else if (UiState.AfficherTutoriel)
+            else if (UiState.AfficherTutoriel && !UiState.EstReprise)
             {
                 OverlayTutoriel.Visibility = Visibility.Visible;
             }
@@ -115,6 +115,7 @@ namespace InterfacePuissance4
             {
                 DemarrerJeu();
             }
+            UiState.EstReprise = false;
 
             // Rappel de pause
             if (UiState.RappelPausesActif)

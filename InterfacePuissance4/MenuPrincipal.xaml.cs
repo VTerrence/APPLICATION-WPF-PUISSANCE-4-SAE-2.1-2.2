@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using BackEndPuissance4;
 
 namespace InterfacePuissance4
 {
@@ -26,7 +27,23 @@ namespace InterfacePuissance4
 
         private void BtnReprendre_Click(object sender, RoutedEventArgs e)
         {
-            // TODO : charger slot1.json via GestionnaireSauvegarde et ouvrir FenetreJeu
+            try
+            {
+                var gestionnaire = new GestionnaireSauvegarde();
+                Partie partie = gestionnaire.Charger("slot1.json");
+
+                UiState.ModeJeu             = partie.LePlateau.Config.TypeJoueur2 == TypeJoueur.IA ? "JvsIA" : "JvsJ";
+                UiState.ConfigurationPartie = partie.LePlateau.Config;
+                UiState.PartieCourante      = partie;
+                UiState.EstReprise          = true;
+
+                WindowHelper.OpenWindow(this, new FenetreJeu(), fermerSource: true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Impossible de reprendre la partie : {ex.Message}", "Erreur",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void BtnOptions_Click(object sender, RoutedEventArgs e)

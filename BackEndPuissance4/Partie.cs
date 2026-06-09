@@ -131,17 +131,21 @@ namespace BackEndPuissance4
                 }
 
                 // 2. Attend le coup du joueur (bloquant).
+                int nbPionsAvantCoup = _lePlateau.NbPionsPoses;
                 try { joueurCourant.JouerCoup(_lePlateau); } catch { PlacerPionAleatoire(joueurCourant.Id); }
-   
+
                 // 3. Stoppe le chrono et la surveillance.
                 _chrono?.Stopper();
                 cts.Cancel();
                 cts.Dispose();
 
-                // 4. Pion aléatoire si le temps s'est écoulé.
+                // 4. Pion aléatoire si le temps s'est écoulé ET que JouerCoup n'en a pas déjà posé un.
+                //    (JoueurIA ne vérifie pas aAbandonne et place son pion avant de rendre la main,
+                //    ce qui provoquerait une double-pose si on appelait PlacerPionAleatoire sans vérifier.)
                 if (_tempsEcoule)
                 {
-                    PlacerPionAleatoire(joueurCourant.Id);
+                    if (_lePlateau.NbPionsPoses == nbPionsAvantCoup)
+                        PlacerPionAleatoire(joueurCourant.Id);
                     joueurCourant.ResetEtat();
                 }
 

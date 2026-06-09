@@ -98,6 +98,7 @@ namespace InterfacePuissance4
 
         public static bool AfficherRegles { get; set; } = true;
         public static bool AfficherTutoriel { get; set; } = true;
+        public static bool EstReprise { get; set; } = false;
         public static Configuration? ConfigurationPartie { get; set; }
         public static Partie? PartieCourante { get; set; }
 

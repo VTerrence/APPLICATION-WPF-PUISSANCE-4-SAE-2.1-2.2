@@ -118,7 +118,11 @@ namespace BackEndPuissance4
         {
             Configuration config = new(
                 data.Config.NbLignes, data.Config.NbColonnes, data.Config.NbAligner,
-                data.Config.TempsLimiteParTour, data.Config.ChronoActif, data.Config.DifficulteIA);
+                data.Config.TempsLimiteParTour, data.Config.ChronoActif, data.Config.DifficulteIA)
+            {
+                TypeJoueur1 = data.Joueurs[0].Type == 0 ? TypeJoueur.Humain : TypeJoueur.IA,
+                TypeJoueur2 = data.Joueurs[1].Type == 0 ? TypeJoueur.Humain : TypeJoueur.IA
+            };
 
             Partie partie = new(config);
             partie.LancerSession();
