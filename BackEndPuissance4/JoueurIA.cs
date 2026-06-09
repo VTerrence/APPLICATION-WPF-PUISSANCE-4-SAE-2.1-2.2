@@ -1,7 +1,7 @@
 using BackEndPuissance4;
 using System.Windows.Media.TextFormatting;
 
-namespace JoueurIA
+namespace BackEndPuissance4
 {
 	/// <summary>
 	/// Représente un joueur contrôlé par l'ordinateur utilisant l'algorithme Minimax avec élagage Alpha-Beta.

@@ -1,7 +1,7 @@
 ﻿using BackEndPuissance4;
 using System.Collections.Generic;
 
-namespace JoueurIA
+namespace BackEndPuissance4
 {
     /// <summary>
     /// Représente un noeud dans l'arbre de décision de l'algorithme Minimax.
