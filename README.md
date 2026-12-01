@@ -52,6 +52,11 @@ dotnet test TestsPuissance4/TestsPuissance4.csproj
 dotnet test TestJoueurIA/TestJoueurIA.csproj
 ```
 
+## Ce que ce projet m'a appris
+- Conception d'une IA de jeu (exploration d'arbre de coups, évaluation de positions)
+- Séparation logique métier / interface (WPF)
+- Travail en équipe sur un projet académique structuré (SAE)
+
 ## Contribution
 
 Merci de créer une branche secondaire par fonctionnalité (`feature/...`) et de ne pousser sur `main` qu'une fois le code testé et sans bug.
